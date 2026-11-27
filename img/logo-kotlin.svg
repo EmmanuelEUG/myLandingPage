@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Kotlin">
+  <defs>
+    <linearGradient id="kotlin-space-main" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#91f1ef"/>
+      <stop offset="52%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f2a2ce"/>
+    </linearGradient>
+    <linearGradient id="kotlin-space-accent" x1="8" y1="36" x2="38" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#91f1ef"/>
+    </linearGradient>
+    <linearGradient id="kotlin-space-base" x1="8" y1="56" x2="56" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#91f1ef" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <!-- Official Kotlin K-flag polygon silhouette adapted to dark cosmic palette -->
+  <polygon points="8,8 56,8 32,32 56,56 8,56" fill="url(#kotlin-space-main)"/>
+  <polygon points="8,8 33,8 8,34" fill="url(#kotlin-space-accent)"/>
+  <polygon points="8,56 32,32 56,56" fill="url(#kotlin-space-base)"/>
+  <polygon points="8,8 56,8 32,32 56,56 8,56" stroke="rgba(240, 238, 246, 0.25)" stroke-width="1"/>
+</svg>

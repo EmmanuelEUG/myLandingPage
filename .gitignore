@@ -1,0 +1,21 @@
+# Local reference material & agent metadata
+cms/
+.superpowers/
+
+# Python / cms-api
+cms-api/.venv/
+cms-api/*.db
+cms-api/media/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / cms-studio
+cms-studio/node_modules/
+cms-studio/dist/
+node_modules/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local

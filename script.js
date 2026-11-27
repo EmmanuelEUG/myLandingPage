@@ -1,19 +1,203 @@
+const CARD_REVEAL_SELECTOR = '.skill-tile, .project-card, .event-panel, .credential-list > div, .post-card, .feature-card, .detail-section';
+const SECTION_REVEAL_SELECTOR = '.section-index, .manifesto-kicker, .manifesto-title, .manifesto-bottom, .section-heading, .work-heading, .signal-copy, .credentials-heading, .contact > .eyebrow, .contact-title, .contact > .button, .contact-github';
+const animatedNodes = new WeakSet();
+const trackedTriggers = [];
+let updateProgressHandler = null;
+
+function isReducedMotionPreferred() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function forceElementVisible(element) {
+    if (!element) return;
+    if (element.classList && typeof element.classList.add === 'function') {
+        element.classList.add('is-visible');
+    }
+    if (element.style) {
+        element.style.opacity = '1';
+        if (element.style.transform) {
+            element.style.transform = '';
+        }
+    }
+}
+
+function cleanupDetachedTriggers() {
+    for (let i = trackedTriggers.length - 1; i >= 0; i--) {
+        const trigger = trackedTriggers[i];
+        const target = trigger && trigger.trigger;
+        if (!target || (typeof document.contains === 'function' && !document.contains(target))) {
+            if (trigger && typeof trigger.kill === 'function') {
+                trigger.kill();
+            }
+            trackedTriggers.splice(i, 1);
+        }
+    }
+}
+
+function collectElements(selector) {
+    if (window.gsap && window.gsap.utils && typeof window.gsap.utils.toArray === 'function') {
+        const list = window.gsap.utils.toArray(selector);
+        if (Array.isArray(list) && list.length > 0) return list;
+    }
+    if (typeof document.querySelectorAll === 'function') {
+        return Array.from(document.querySelectorAll(selector));
+    }
+    return [];
+}
+
+function bindRevealCollection(elements, { yOffset, rotateX, duration, staggerDivisor, staggerStep, start, viewportRatio }) {
+    const viewportH = window.innerHeight || 800;
+
+    elements.forEach((element, index) => {
+        if (animatedNodes.has(element)) {
+            if (element.style && element.style.opacity === '0') {
+                const rect = typeof element.getBoundingClientRect === 'function' ? element.getBoundingClientRect() : null;
+                if (!rect || rect.top < viewportH * 0.96) {
+                    gsap.set(element, { opacity: 1, clearProps: 'transform' });
+                }
+            }
+            return;
+        }
+        animatedNodes.add(element);
+
+        const delay = staggerDivisor > 0 ? (index % staggerDivisor) * staggerStep : 0;
+        const rect = typeof element.getBoundingClientRect === 'function' ? element.getBoundingClientRect() : null;
+
+        if (rect && rect.top < viewportH * viewportRatio) {
+            if (typeof gsap.fromTo === 'function') {
+                gsap.fromTo(
+                    element,
+                    { y: Math.round(yOffset * 0.6), opacity: 0 },
+                    { y: 0, opacity: 1, duration: Math.min(duration, 0.75), delay, ease: 'power3.out', clearProps: 'transform' }
+                );
+            } else {
+                gsap.set(element, { y: 0, opacity: 1, clearProps: 'transform' });
+            }
+            return;
+        }
+
+        const tweenConfig = {
+            y: yOffset,
+            opacity: 0,
+            duration,
+            delay,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+                trigger: element,
+                start,
+                toggleActions: 'play none none none',
+                once: true
+            }
+        };
+        if (rotateX) tweenConfig.rotateX = rotateX;
+
+        const tween = gsap.from(element, tweenConfig);
+        if (tween && tween.scrollTrigger) trackedTriggers.push(tween.scrollTrigger);
+    });
+}
+
+function refreshPortfolioAnimations() {
+    cleanupDetachedTriggers();
+
+    if (typeof updateProgressHandler === 'function') {
+        updateProgressHandler();
+    }
+
+    const reducedMotion = isReducedMotionPreferred();
+    const reveals = collectElements('.reveal');
+    const sections = collectElements(SECTION_REVEAL_SELECTOR);
+    const cards = collectElements(CARD_REVEAL_SELECTOR);
+
+    if (!window.gsap || !window.ScrollTrigger || reducedMotion) {
+        [...reveals, ...sections, ...cards].forEach(forceElementVisible);
+        return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    reveals.forEach(el => el.classList && el.classList.add('is-visible'));
+
+    bindRevealCollection(sections, {
+        yOffset: 38,
+        rotateX: 0,
+        duration: 0.9,
+        staggerDivisor: 2,
+        staggerStep: 0.06,
+        start: 'top 88%',
+        viewportRatio: 0.94
+    });
+
+    bindRevealCollection(cards, {
+        yOffset: 40,
+        rotateX: 4,
+        duration: 0.8,
+        staggerDivisor: 3,
+        staggerStep: 0.075,
+        start: 'top 92%',
+        viewportRatio: 0.95
+    });
+
+    if (typeof ScrollTrigger.refresh === 'function') {
+        ScrollTrigger.refresh();
+    }
+}
+
+window.refreshPortfolioAnimations = refreshPortfolioAnimations;
+
+function setupSharedNavigation() {
+    const pathname = (window.location && window.location.pathname) ? window.location.pathname : '';
+    const navLinks = collectElements('.topbar nav a, .mobile-nav a');
+    navLinks.forEach(link => {
+        const href = link.getAttribute ? (link.getAttribute('href') || '') : '';
+        const isBlogRoute = pathname.includes('/blog/') && href.includes('blog/');
+        const isProjectRoute = pathname.includes('/projects/') && href.includes('#trabajo');
+        const isEventRoute = pathname.includes('/events/') && href.includes('#trayectoria');
+        if (isBlogRoute || isProjectRoute || isEventRoute) {
+            link.classList && link.classList.add('is-active');
+            link.setAttribute && link.setAttribute('aria-current', 'page');
+        }
+    });
+
+    const menuBtn = document.querySelector('.topbar-menu-btn');
+    const mobileNav = document.querySelector('.mobile-nav');
+    if (menuBtn && mobileNav && typeof menuBtn.addEventListener === 'function') {
+        const setOpen = open => {
+            mobileNav.classList.toggle('is-open', open);
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        menuBtn.addEventListener('click', () => {
+            setOpen(!mobileNav.classList.contains('is-open'));
+        });
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setOpen(false));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') setOpen(false);
+        });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = isReducedMotionPreferred();
     const root = document.documentElement;
     const progressBar = document.querySelector('.scroll-progress span');
+    const readingBar = document.querySelector('.reading-progress span');
     const cursorGlow = document.querySelector('.cursor-glow');
     const heroVisual = document.querySelector('.hero-visual');
 
+    setupSharedNavigation();
+
     const updateProgress = () => {
         const range = root.scrollHeight - window.innerHeight;
-        const progress = range > 0 ? window.scrollY / range : 0;
+        const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
         if (progressBar) progressBar.style.transform = `scaleY(${progress})`;
+        if (readingBar) readingBar.style.transform = `scaleX(${progress})`;
     };
+    updateProgressHandler = updateProgress;
     window.addEventListener('scroll', updateProgress, { passive: true });
     updateProgress();
 
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion) {
         document.body.classList.add('pointer-active');
         window.addEventListener('pointermove', event => {
             if (cursorGlow) {
@@ -33,86 +217,78 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.gsap && window.ScrollTrigger && !reducedMotion) {
         gsap.registerPlugin(ScrollTrigger);
 
-        gsap.from('.topbar > *', {
-            y: -18,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.1,
-            ease: 'power3.out',
-            delay: 0.15
-        });
-        gsap.from('.hero-copy > *', {
-            y: 32,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.14,
-            ease: 'power3.out',
-            delay: 0.2
-        });
-        gsap.from('.portrait-card', {
-            opacity: 0,
-            scale: 0.88,
-            rotateY: -22,
-            duration: 1.35,
-            ease: 'expo.out',
-            delay: 0.35
-        });
-
-        gsap.to('.hero-visual', {
-            yPercent: 16,
-            rotate: 5,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 1
-            }
-        });
-        gsap.to('.hero-copy', {
-            yPercent: 20,
-            opacity: 0.18,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 1
-            }
-        });
-
-        gsap.utils.toArray('.section-index, .manifesto-kicker, .manifesto-title, .manifesto-bottom, .section-heading, .work-heading, .signal-copy, .credentials-heading, .contact > .eyebrow, .contact-title, .contact > .button, .contact-github').forEach((element, index) => {
-            gsap.from(element, {
-                y: 38,
+        if (collectElements('.topbar > *').length) {
+            gsap.from('.topbar > *', {
+                y: -18,
                 opacity: 0,
-                duration: 0.9,
-                delay: index % 2 ? 0.06 : 0,
+                duration: 0.85,
+                stagger: 0.1,
                 ease: 'power3.out',
+                delay: 0.15,
+                clearProps: 'transform'
+            });
+        }
+        if (collectElements('.hero-copy > *').length) {
+            gsap.from('.hero-copy > *', {
+                y: 32,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.14,
+                ease: 'power3.out',
+                delay: 0.2,
+                clearProps: 'transform'
+            });
+        }
+        if (document.querySelector('.portrait-card')) {
+            gsap.from('.portrait-card', {
+                opacity: 0,
+                scale: 0.88,
+                rotateY: -22,
+                duration: 1.35,
+                ease: 'expo.out',
+                delay: 0.35
+            });
+        }
+        if (collectElements('.detail-hero > *').length) {
+            gsap.from('.detail-hero > *', {
+                y: 26,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.09,
+                ease: 'power3.out',
+                delay: 0.12,
+                clearProps: 'transform'
+            });
+        }
+
+        if (heroVisual && document.querySelector('.hero')) {
+            gsap.to('.hero-visual', {
+                yPercent: 16,
+                rotate: 5,
+                ease: 'none',
                 scrollTrigger: {
-                    trigger: element,
-                    start: 'top 88%',
-                    toggleActions: 'play none none reverse'
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
                 }
             });
-        });
-
-        gsap.utils.toArray('.skill-tile, .project-card, .event-panel, .credential-list > div').forEach((element, index) => {
-            gsap.from(element, {
-                y: 44,
-                opacity: 0,
-                rotateX: 5,
-                duration: 0.8,
-                delay: (index % 3) * 0.075,
-                ease: 'power3.out',
+        }
+        if (document.querySelector('.hero-copy') && document.querySelector('.hero')) {
+            gsap.to('.hero-copy', {
+                yPercent: 20,
+                opacity: 0.18,
+                ease: 'none',
                 scrollTrigger: {
-                    trigger: element,
-                    start: 'top 91%',
-                    toggleActions: 'play none none reverse'
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
                 }
             });
-        });
+        }
 
-        gsap.utils.toArray('.scene').forEach((scene, index) => {
+        collectElements('.scene').forEach((scene, index) => {
             const visual = scene.querySelector('.manifesto-decoration, .skill-tile img, .project-art, .contact-planet');
             if (!visual) return;
             gsap.to(visual, {
@@ -135,9 +311,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.body.style.setProperty('--scroll-progress', self.progress.toFixed(4));
             }
         });
-    } else {
-        document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
     }
+
+    refreshPortfolioAnimations();
 
     // Full-screen star system. All objects are point particles; there are no
     // connecting segments. Scroll steers the camera through the spiral arms.
