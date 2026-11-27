@@ -1,125 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANIEI Hackathon 2024 | Blog de Evento</title>
-    <link rel="stylesheet" href="../style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080711">
+    <meta name="description" content="Competencia nacional de programación competitiva ANIEI 2024 en Guadalajara, Jalisco. Representando a Chiapas en el Top 29 nacional.">
+    <title>ANIEI Hackathon 2024 | Emmanuel Urbina</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+    <div class="site-shell" id="top">
+        <canvas class="universe" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="cursor-glow" aria-hidden="true"></div>
 
-    <header>
-        <nav class="nav-container">
-            <a href="../index.html" class="logo">
-                <img class="logo-img" src="../img/logoLanding.png" alt="Logo Emmanuel">
+        <header class="topbar">
+            <a class="wordmark" href="../index.html" aria-label="Emmanuel, inicio">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
             </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#sobre-mi">Inicio</a></li>
-                <li><a href="../index.html#proyectos">Proyectos</a></li>
-                <li><a href="../index.html#eventos">Eventos</a></li>
-                <li><a href="../index.html#certificaciones">Certificaciones</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <nav aria-label="Navegación principal">
+                <a href="../index.html#manifiesto">Enfoque</a>
+                <a href="../index.html#trabajo">Trabajo</a>
+                <a href="../index.html#trayectoria">Trayectoria</a>
+                <a href="../blog/index.html">Blog</a>
+            </nav>
+            <div class="topbar-actions">
+                <a class="contact-link" href="mailto:emmanuel.urbina.guerrero@gmail.com">
+                    <span>Hablemos</span><span aria-hidden="true">↗</span>
+                </a>
+                <button class="topbar-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+            </div>
+        </header>
+
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+            <a href="../index.html#manifiesto">Enfoque</a>
+            <a href="../index.html#trabajo">Trabajo</a>
+            <a href="../index.html#trayectoria">Trayectoria</a>
+            <a href="../blog/index.html">Blog</a>
         </nav>
-    </header>
 
-    <section style="padding-top: 7rem;">
-        <div class="blog-header-nav">
-            <a href="../index.html#eventos" class="btn-back">
-                &#8592; Volver a Eventos
-            </a>
-        </div>
+        <main class="scene detail-shell" data-entity-type="event" data-entity-slug="aniei-hackathon-2024">
+            <a class="detail-back" href="../index.html#trayectoria">← Volver a Trayectoria</a>
 
-        <article class="blog-hero">
-            <span class="blog-category-tag">Hackathon Nacional</span>
-            <h1 class="blog-title">ANIEI Hackathon 2024</h1>
-            <p class="blog-subtitle">
-                Competencia nacional de programación competitiva organizada por la Asociación Nacional de Instituciones de Educación en Tecnologías de la Información (ANIEI), celebrada en Guadalajara, Jalisco. Representé al estado de Chiapas obteniendo el lugar 29 a nivel nacional.
-            </p>
-            <div class="blog-meta-group">
-                <div class="tech-grid">
-                    <span class="tech-badge-large">Programación Competitiva</span>
-                    <span class="tech-badge-large">Algoritmia Avanzada</span>
-                    <span class="tech-badge-large">Estructuras de Datos</span>
-                    <span class="tech-badge-large">Resolución de Problemas</span>
+            <header class="detail-hero">
+                <p class="eyebrow">EVENTO · HACKATHON NACIONAL · GUADALAJARA</p>
+                <h1 class="detail-title">ANIEI Hackathon <span>2024</span></h1>
+                <p class="detail-lede">Competencia nacional de programación competitiva organizada por la Asociación Nacional de Instituciones de Educación en Tecnologías de la Información (ANIEI), celebrada en Guadalajara, Jalisco. Representé al estado de Chiapas obteniendo el lugar 29 a nivel nacional.</p>
+                <div class="detail-meta-bar">
+                    <div class="tech-pill-list">
+                        <span class="tech-pill is-accent">Top 29 Nacional · 100+ participantes</span>
+                        <span class="tech-pill">Programación Competitiva</span>
+                        <span class="tech-pill">Algoritmia Avanzada</span>
+                        <span class="tech-pill">Estructuras de Datos</span>
+                        <span class="tech-pill">2024 · Guadalajara, Jalisco</span>
+                    </div>
+                    
                 </div>
-                <span style="margin-left: auto; font-family: monospace; color: var(--acento); font-size: 1rem; font-weight: 700;">
-                    2024 &bull; Guadalajara, Jalisco
-                </span>
-            </div>
-        </article>
-
-        <div class="blog-content">
-            <div class="blog-section">
-                <h2>¿Qué fue este evento?</h2>
-                <p>
-                    El <strong>Congreso y Hackathon ANIEI 2024</strong> reúne a los mejores programadores de instituciones de educación superior de toda la república mexicana. Las competencias de programación se rigen bajo estándares ICPC (International Collegiate Programming Contest), donde los equipos deben resolver la mayor cantidad de problemas algorítmicos complejos en un tiempo limitado.
-                </p>
-                <div class="feature-list">
-                    <div class="feature-item">
-                        <h4>Sede Nacional</h4>
-                        <p>El evento se llevó a cabo en Guadalajara, Jalisco, reuniendo a delegaciones de más de 30 estados de la república.</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Representación Estatal</h4>
-                        <p>Participé como representante del estado de Chiapas, en mi primera competencia de algoritmia a nivel nacional.</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Formato de Competencia</h4>
-                        <p>Problemas de estructuras de datos (grafos, árboles, programación dinámica) que debían resolverse bajo presión de tiempo con penalizaciones por envíos incorrectos.</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Resultado</h4>
-                        <p>Posición <strong>29 de 100+ participantes a nivel nacional</strong>, superando equipos de universidades de estados como Querétaro, Puebla y Sonora.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="blog-section">
-                <h2>Temáticas Abordadas</h2>
-                <p>
-                    Durante la competencia, los problemas cubrieron un amplio espectro de algoritmia avanzada:
-                </p>
-                <div class="tech-grid" style="margin-top: 1rem;">
-                    <span class="tech-badge-large">Grafos BFS/DFS</span>
-                    <span class="tech-badge-large">Programación Dinámica</span>
-                    <span class="tech-badge-large">Backtracking</span>
-                    <span class="tech-badge-large">Búsqueda Binaria</span>
-                    <span class="tech-badge-large">Ordenamientos Avanzados</span>
-                    <span class="tech-badge-large">Geometría Computacional</span>
-                </div>
-            </div>
-
-            <div class="blog-section">
-                <h2>Reflexión Personal</h2>
-                <p>
-                    Participar en el ANIEI Hackathon fue una experiencia transformadora. Comprender cómo piensan los mejores programadores del país bajo presión me motivó a profundizar en el estudio de algoritmia y estructuras de datos, y a desarrollar la disciplina mental que la programación competitiva exige.
-                </p>
-                <p>
-                    La competencia me demostró que la brecha entre los mejores equipos y los de nivel medio se cierra con práctica constante en plataformas como LeetCode, Codeforces y Competitive Programming ICPC.
-                </p>
-            </div>
-
-            <div class="blog-section">
-                <h2>Galería del Evento</h2>
-                <div class="blog-img-container">
+                <div class="detail-cover">
                     <img src="../img/congresoaniei.jpeg" alt="Congreso ANIEI 2024 - Hackathon Nacional">
                 </div>
+            </header>
+
+            <div class="detail-grid is-single">
+                <div class="detail-main">
+                <section class="detail-section">
+                    <h2>¿Qué fue este evento?</h2>
+                    <p>El <strong>Congreso y Hackathon ANIEI 2024</strong> reúne a los mejores programadores de instituciones de educación superior de toda la república mexicana. Las competencias de programación se rigen bajo estándares ICPC (International Collegiate Programming Contest), donde los equipos deben resolver la mayor cantidad de problemas algorítmicos complejos en un tiempo limitado.</p>
+                    <div class="feature-grid">
+                        <article class="feature-card">
+                            <h3>Sede Nacional</h3>
+                            <p>El evento se llevó a cabo en Guadalajara, Jalisco, reuniendo a delegaciones de más de 30 estados de la república.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Representación Estatal</h3>
+                            <p>Participé como representante del estado de Chiapas, en mi primera competencia de algoritmia a nivel nacional.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Formato de Competencia</h3>
+                            <p>Problemas de estructuras de datos (grafos, árboles, programación dinámica) que debían resolverse bajo presión de tiempo con penalizaciones por envíos incorrectos.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Resultado</h3>
+                            <p>Posición <strong>29 de 100+ participantes a nivel nacional</strong>, superando equipos de universidades de estados como Querétaro, Puebla y Sonora.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="detail-section">
+                    <h2>Temáticas Abordadas</h2>
+                    <p>Durante la competencia, los problemas cubrieron un amplio espectro de algoritmia avanzada:</p>
+                    <div class="tech-pill-list">
+                        <span class="tech-pill">Grafos BFS/DFS</span>
+                        <span class="tech-pill">Programación Dinámica</span>
+                        <span class="tech-pill">Backtracking</span>
+                        <span class="tech-pill">Búsqueda Binaria</span>
+                        <span class="tech-pill">Ordenamientos Avanzados</span>
+                        <span class="tech-pill">Geometría Computacional</span>
+                    </div>
+                </section>
+
+                <section class="detail-section">
+                    <h2>Reflexión Personal</h2>
+                    <p>Participar en el ANIEI Hackathon fue una experiencia transformadora. Comprender cómo piensan los mejores programadores del país bajo presión me motivó a profundizar en el estudio de algoritmia y estructuras de datos, y a desarrollar la disciplina mental que la programación competitiva exige.</p>
+                    <div class="callout-box">
+                        <strong>DISCIPLINA ALGORÍTMICA</strong>
+                        <p>La competencia me demostró que la brecha entre los mejores equipos y los de nivel medio se cierra con práctica constante en plataformas como LeetCode, Codeforces y Competitive Programming ICPC.</p>
+                    </div>
+                </section>
+                </div>
             </div>
-        </div>
-    </section>
+        </main>
 
-    <footer>
-        <p>&copy; 2026 Emmanuel Urbina Guerrero. Diseñado y desarrollado con pasión.</p>
-    </footer>
+        <footer class="footer">
+            <a class="wordmark" href="../index.html">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
+            </a>
+            <span>DISEÑADO CON CURIOSIDAD · © 2026</span>
+            <a href="#top">VOLVER ARRIBA ↑</a>
+        </footer>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </div>
 
-    <script src="../script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="../script.js" defer></script>
+    <script type="module" src="../js/detail-page.js"></script>
+    <script type="module" src="../js/telemetry.js"></script>
 </body>
 </html>

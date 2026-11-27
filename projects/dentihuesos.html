@@ -1,106 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DentiHuesos | Blog de Proyecto</title>
-    <link rel="stylesheet" href="../style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080711">
+    <meta name="description" content="Aplicación de escritorio en C# (.NET Framework) y Windows Forms con MySQL/ADO.NET para la gestión integral de un consultorio dental.">
+    <title>DentiHuesos · Gestión Odontológica | Emmanuel Urbina</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+    <div class="site-shell" id="top">
+        <canvas class="universe" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="cursor-glow" aria-hidden="true"></div>
 
-    <header>
-        <nav class="nav-container">
-            <a href="../index.html" class="logo">
-                <img class="logo-img" src="../img/logoLanding.png" alt="Logo Emmanuel">
+        <header class="topbar">
+            <a class="wordmark" href="../index.html" aria-label="Emmanuel, inicio">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
             </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#sobre-mi">Inicio</a></li>
-                <li><a href="../index.html#proyectos">Proyectos</a></li>
-                <li><a href="../index.html#eventos">Eventos</a></li>
-                <li><a href="../index.html#certificaciones">Certificaciones</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </nav>
-    </header>
-
-    <section style="padding-top: 7rem;">
-        <div class="blog-header-nav">
-            <a href="../index.html#proyectos" class="btn-back">
-                &#8592; Volver a Proyectos
-            </a>
-        </div>
-
-        <article class="blog-hero">
-            <span class="blog-category-tag">Escritorio & Gestión Médica</span>
-            <h1 class="blog-title">DentiHuesos - Sistema de Gestión Odontológica</h1>
-            <p class="blog-subtitle">
-                Aplicación de escritorio empresarial para la administración completa de un consultorio dental: expediente clínico de pacientes, control de citas, catálogo de tratamientos, stock de medicamentos e inventario médico.
-            </p>
-            <div class="blog-meta-group">
-                <div class="tech-grid">
-                    <span class="tech-badge-large">C#</span>
-                    <span class="tech-badge-large">.NET Framework</span>
-                    <span class="tech-badge-large">Windows Forms</span>
-                    <span class="tech-badge-large">MySQL Connector</span>
-                    <span class="tech-badge-large">ADO.NET</span>
-                </div>
-                <a href="https://github.com/EmmanuelEUG/DentiHuesos.git" target="_blank" class="btn-cta" style="margin-left: auto;">
-                    Ver en GitHub &#8599;
+            <nav aria-label="Navegación principal">
+                <a href="../index.html#manifiesto">Enfoque</a>
+                <a href="../index.html#trabajo">Trabajo</a>
+                <a href="../index.html#trayectoria">Trayectoria</a>
+                <a href="../blog/index.html">Blog</a>
+            </nav>
+            <div class="topbar-actions">
+                <a class="contact-link" href="mailto:emmanuel.urbina.guerrero@gmail.com">
+                    <span>Hablemos</span><span aria-hidden="true">↗</span>
                 </a>
+                <button class="topbar-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
             </div>
-        </article>
+        </header>
 
-        <div class="blog-content">
-            <div class="blog-section">
-                <h2>¿Qué hace el proyecto?</h2>
-                <p>
-                    <strong>DentiHuesos</strong> es un software de escritorio desarrollado a la medida para simplificar la operación diaria de clínicas odontológicas. Reemplaza las bitácoras físicas en papel por un sistema digital centralizado que optimiza la atención al paciente y la administración financiera.
-                </p>
-                <div class="feature-list">
-                    <div class="feature-item">
-                        <h4>Expediente Clínico de Pacientes</h4>
-                        <p>Registro detallado de datos personales, historial médico, alergias, diagnósticos y tratamientos realizados a cada paciente.</p>
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+            <a href="../index.html#manifiesto">Enfoque</a>
+            <a href="../index.html#trabajo">Trabajo</a>
+            <a href="../index.html#trayectoria">Trayectoria</a>
+            <a href="../blog/index.html">Blog</a>
+        </nav>
+
+        <main class="scene detail-shell" data-entity-type="project" data-entity-slug="dentihuesos">
+            <a class="detail-back" href="../index.html#trabajo">← Volver a Proyectos</a>
+
+            <header class="detail-hero">
+                <p class="eyebrow">10 · ESCRITORIO & GESTIÓN MÉDICA</p>
+                <h1 class="detail-title">Denti<span>Huesos</span></h1>
+                <p class="detail-lede">Aplicación de escritorio empresarial para la administración completa de un consultorio dental: expediente clínico de pacientes, control de citas, catálogo de tratamientos, stock de medicamentos e inventario médico.</p>
+                <div class="detail-meta-bar">
+                    <div class="tech-pill-list">
+                        <span class="tech-pill">C#</span>
+                        <span class="tech-pill">.NET Framework</span>
+                        <span class="tech-pill">Windows Forms</span>
+                        <span class="tech-pill">MySQL Connector</span>
+                        <span class="tech-pill">ADO.NET</span>
                     </div>
-                    <div class="feature-item">
-                        <h4>Control de Inventario y Medicamentos</h4>
-                        <p>Monitoreo en tiempo real del stock de insumos odontológicos y fármacos, alertando cuando los niveles están próximos a agotarse.</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Agenda de Citas</h4>
-                        <p>Programación dinámica de consultas médicas por especialista con estados de confirmación, cancelación y asistencias.</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Facturación y Cobros</h4>
-                        <p>Generación de notas de pago por servicios realizados y seguimiento del historial financiero de la clínica.</p>
+                    <div class="detail-actions">
+                        <a class="button button-primary" href="https://github.com/EmmanuelEUG/DentiHuesos.git" target="_blank" rel="noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-            </div>
+            </header>
 
-            <div class="blog-section">
-                <h2>¿Cómo lo construí?</h2>
-                <p>
-                    El proyecto está desarrollado en <strong>C# (.NET Framework)</strong> siguiendo una arquitectura multitapa (UI, Lógica de Negocio y Acceso a Datos):
-                </p>
+            <div class="detail-grid is-single">
+                <div class="detail-main">
+                <section class="detail-section">
+                    <h2>¿Qué hace el proyecto?</h2>
+                    <p><strong>DentiHuesos</strong> es un software de escritorio desarrollado a la medida para simplificar la operación diaria de clínicas odontológicas. Reemplaza las bitácoras físicas en papel por un sistema digital centralizado que optimiza la atención al paciente y la administración financiera.</p>
+                    <div class="feature-grid">
+                        <article class="feature-card">
+                            <h3>Expediente Clínico de Pacientes</h3>
+                            <p>Registro detallado de datos personales, historial médico, alergias, diagnósticos y tratamientos realizados a cada paciente.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Control de Inventario y Medicamentos</h3>
+                            <p>Monitoreo en tiempo real del stock de insumos odontológicos y fármacos, alertando cuando los niveles están próximos a agotarse.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Agenda de Citas</h3>
+                            <p>Programación dinámica de consultas médicas por especialista con estados de confirmación, cancelación y asistencias.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Facturación y Cobros</h3>
+                            <p>Generación de notas de pago por servicios realizados y seguimiento del historial financiero de la clínica.</p>
+                        </article>
+                    </div>
+                </section>
 
-                <p><strong>1. Interfaz de Usuario (Windows Forms):</strong></p>
-                <p>
-                    Diseñé una interfaz intuitiva organizada mediante formularios MDI (Multiple Document Interface) que permite a los asistentes y dentistas navegar rápidamente entre clientes, citas e inventario sin perder el contexto de trabajo.
-                </p>
-
-                <p><strong>2. Capa de Datos con MySQL & ADO.NET:</strong></p>
-                <p>
-                    Implementé patrones de acceso a datos seguros utilizando <code>MySqlCommand</code> con parámetros para prevenir inyecciones SQL y garantizar la integridad transaccional de los expedientes médicos.
-                </p>
-
-                <pre class="code-block"><code>
-// Ejemplo de consulta parametrizada en C# ADO.NET
+                <section class="detail-section">
+                    <h2>¿Cómo lo construí?</h2>
+                    <p>El proyecto está desarrollado en <strong>C# (.NET Framework)</strong> siguiendo una arquitectura multicapa (UI, Lógica de Negocio y Acceso a Datos):</p>
+                    <h3>1. Interfaz de Usuario (Windows Forms)</h3>
+                    <p>Diseñé una interfaz intuitiva organizada mediante formularios MDI (Multiple Document Interface) que permite a los asistentes y dentistas navegar rápidamente entre clientes, citas e inventario sin perder el contexto de trabajo.</p>
+                    <h3>2. Capa de Datos con MySQL & ADO.NET</h3>
+                    <p>Implementé patrones de acceso a datos seguros utilizando <code>MySqlCommand</code> con parámetros para prevenir inyecciones SQL y garantizar la integridad transaccional de los expedientes médicos.</p>
+                    <div class="code-frame">
+                        <div class="code-frame-header"><span>PacienteRepository.cs</span><span>C#</span></div>
+                        <pre><code>// Ejemplo de consulta parametrizada en C# ADO.NET
 using (MySqlConnection conn = new MySqlConnection(connectionString))
 {
     conn.Open();
@@ -112,23 +110,36 @@ using (MySqlConnection conn = new MySqlConnection(connectionString))
         cmd.Parameters.AddWithValue("@historial", txtHistorial.Text);
         cmd.ExecuteNonQuery();
     }
-}
-                </code></pre>
+}</code></pre>
+                    </div>
+                </section>
+
+                <section class="detail-section">
+                    <h2>Aprendizajes Destacados</h2>
+                    <div class="callout-box" data-tone="violet">
+                        <strong>INGENIERÍA EN .NET</strong>
+                        <p>Fortalecí mis conocimientos en programación orientada a objetos en C#, manejo de eventos en interfaces gráficas complejas y diseño de bases de datos relacionales orientadas al sector salud.</p>
+                    </div>
+                </section>
+                </div>
             </div>
+        </main>
 
-            <div class="blog-section">
-                <h2>Aprendizajes Destacados</h2>
-                <p>
-                    Fortalecí mis conocimientos en programación orientada a objetos en C#, manejo de eventos en interfaces gráficas complejas y diseño de bases de datos relacionales orientadas al sector salud.
-                </p>
-            </div>
-        </div>
-    </section>
+        <footer class="footer">
+            <a class="wordmark" href="../index.html">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
+            </a>
+            <span>DISEÑADO CON CURIOSIDAD · © 2026</span>
+            <a href="#top">VOLVER ARRIBA ↑</a>
+        </footer>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </div>
 
-    <footer>
-        <p>&copy; 2026 Emmanuel Urbina Guerrero. Diseñado y desarrollado con pasión.</p>
-    </footer>
-
-    <script src="../script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="../script.js" defer></script>
+    <script type="module" src="../js/detail-page.js"></script>
+    <script type="module" src="../js/telemetry.js"></script>
 </body>
 </html>

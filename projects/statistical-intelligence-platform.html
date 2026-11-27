@@ -1,97 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Statistical Intelligence Platform | Blog de Proyecto</title>
-    <link rel="stylesheet" href="../style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080711">
+    <meta name="description" content="Plataforma analítica ejecutiva híbrida full-stack para el procesamiento avanzado de datos estadísticos en Python/Streamlit y React.">
+    <title>Statistical Intelligence Platform | Emmanuel Urbina</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+    <div class="site-shell" id="top">
+        <canvas class="universe" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="cursor-glow" aria-hidden="true"></div>
 
-    <header>
-        <nav class="nav-container">
-            <a href="../index.html" class="logo">
-                <img class="logo-img" src="../img/logoLanding.png" alt="Logo Emmanuel">
+        <header class="topbar">
+            <a class="wordmark" href="../index.html" aria-label="Emmanuel, inicio">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
             </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#sobre-mi">Inicio</a></li>
-                <li><a href="../index.html#proyectos">Proyectos</a></li>
-                <li><a href="../index.html#eventos">Eventos</a></li>
-                <li><a href="../index.html#certificaciones">Certificaciones</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <nav aria-label="Navegación principal">
+                <a href="../index.html#manifiesto">Enfoque</a>
+                <a href="../index.html#trabajo">Trabajo</a>
+                <a href="../index.html#trayectoria">Trayectoria</a>
+                <a href="../blog/index.html">Blog</a>
+            </nav>
+            <div class="topbar-actions">
+                <a class="contact-link" href="mailto:emmanuel.urbina.guerrero@gmail.com">
+                    <span>Hablemos</span><span aria-hidden="true">↗</span>
+                </a>
+                <button class="topbar-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+            </div>
+        </header>
+
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+            <a href="../index.html#manifiesto">Enfoque</a>
+            <a href="../index.html#trabajo">Trabajo</a>
+            <a href="../index.html#trayectoria">Trayectoria</a>
+            <a href="../blog/index.html">Blog</a>
         </nav>
-    </header>
 
-    <section style="padding-top: 7rem;">
-        <div class="blog-header-nav">
-            <a href="../index.html#proyectos" class="btn-back">
-                &#8592; Volver a Proyectos
-            </a>
-        </div>
+        <main class="scene detail-shell" data-entity-type="project" data-entity-slug="statistical-intelligence-platform">
+            <a class="detail-back" href="../index.html#trabajo">← Volver a Proyectos</a>
 
-        <article class="blog-hero">
-            <span class="blog-category-tag">Data Science & Web Analytics</span>
-            <h1 class="blog-title">Statistical Intelligence Platform (SIP)</h1>
-            <p class="blog-subtitle">
-                Plataforma analítica ejecutiva híbrida full-stack para el procesamiento avanzado de datos estadísticos, renderización de dashboards ejecutivos dinámicos e integración en tiempo real entre Python/Streamlit y React.
-            </p>
-            <div class="blog-meta-group">
-                <div class="tech-grid">
-                    <span class="tech-badge-large">Python 3.12</span>
-                    <span class="tech-badge-large">Streamlit</span>
-                    <span class="tech-badge-large">React</span>
-                    <span class="tech-badge-large">GSAP Animations</span>
-                    <span class="tech-badge-large">Pandas</span>
-                    <span class="tech-badge-large">Tailwind CSS</span>
-                </div>
-                <a href="https://statistical-intelligence-platform-6cvpu8huvspr9udurfufrm.streamlit.app/" target="_blank" class="btn-cta" style="margin-left: auto;">
-                    Ver Demo En Vivo
-                </a>
-                <a href="https://github.com/EmmanuelEUG/Statistical-Intelligence-Platform.git" target="_blank" class="btn-secondary">
-                    <img class="btn-icon" src="../img/githuplogo.png" alt="">
-                    GitHub &#8599;
-                </a>
-            </div>
-        </article>
-
-        <div class="blog-content">
-            <div class="blog-section">
-                <h2>¿Qué hace el proyecto?</h2>
-                <p>
-                    <strong>Statistical Intelligence Platform (SIP)</strong> es un panel analítico interactivo diseñado para ejecutivos y científicos de datos que necesitan transformar datasets complejos en reportes estadísticos visuales y comprensibles.
-                </p>
-                <div class="feature-list">
-                    <div class="feature-item">
-                        <h4>Carga y Análisis Automatizado</h4>
-                        <p>Subida de datos masivos en CSV o Excel con limpieza instantánea, cálculo de varianza, promedios, correlaciones y distribución normal.</p>
+            <header class="detail-hero">
+                <p class="eyebrow">04 · DATA SCIENCE & WEB ANALYTICS</p>
+                <h1 class="detail-title">Statistical Intelligence <span>Platform</span></h1>
+                <p class="detail-lede">Plataforma analítica ejecutiva híbrida full-stack para el procesamiento avanzado de datos estadísticos, renderización de dashboards ejecutivos dinámicos e integración en tiempo real entre Python/Streamlit y React.</p>
+                <div class="detail-meta-bar">
+                    <div class="tech-pill-list">
+                        <span class="tech-pill">Python 3.12</span>
+                        <span class="tech-pill">Streamlit</span>
+                        <span class="tech-pill">React</span>
+                        <span class="tech-pill">GSAP Animations</span>
+                        <span class="tech-pill">Pandas</span>
+                        <span class="tech-pill">Tailwind CSS</span>
                     </div>
-                    <div class="feature-item">
-                        <h4>Dashboard con Animaciones GSAP</h4>
-                        <p>Interfaz ejecutiva con gráficos interactivos renderizados dinámicamente mediante React y efectos cinematográficos con GSAP.</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Puente de Datos JSON Inyectado</h4>
-                        <p>Mecanismo eficiente de inyección directa de JSON (<code>__SIP_DATA__</code>) a tiempo de renderizado entre el motor de análisis en Python y la UI en React.</p>
+                    <div class="detail-actions">
+                        <a class="button button-primary" href="https://statistical-intelligence-platform-6cvpu8huvspr9udurfufrm.streamlit.app/" target="_blank" rel="noreferrer">Ver Demo En Vivo <span aria-hidden="true">↗</span></a>
+                        <a class="text-link" href="https://github.com/EmmanuelEUG/Statistical-Intelligence-Platform.git" target="_blank" rel="noreferrer"><img src="../img/githuplogo.png" alt="" width="18" height="18"> GitHub <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-            </div>
+            </header>
 
-            <div class="blog-section">
-                <h2>¿Cómo lo construí?</h2>
-                <p>
-                    Arquitectura híbrida que conecta el poder del ecosistema científico de Python con la fluidez visual del desarrollo web moderno en React:
-                </p>
+            <div class="detail-grid is-single">
+                <div class="detail-main">
+                <section class="detail-section">
+                    <h2>¿Qué hace el proyecto?</h2>
+                    <p><strong>Statistical Intelligence Platform (SIP)</strong> es un panel analítico interactivo diseñado para ejecutivos y científicos de datos que necesitan transformar datasets complejos en reportes estadísticos visuales y comprensibles.</p>
+                    <div class="feature-grid">
+                        <article class="feature-card">
+                            <h3>Carga y Análisis Automatizado</h3>
+                            <p>Subida de datos masivos en CSV o Excel con limpieza instantánea, cálculo de varianza, promedios, correlaciones y distribución normal.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Dashboard con Animaciones GSAP</h3>
+                            <p>Interfaz ejecutiva con gráficos interactivos renderizados dinámicamente mediante React y efectos cinematográficos con GSAP.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Puente de Datos JSON Inyectado</h3>
+                            <p>Mecanismo eficiente de inyección directa de JSON (<code>__SIP_DATA__</code>) a tiempo de renderizado entre el motor de análisis en Python y la UI en React.</p>
+                        </article>
+                    </div>
+                </section>
 
-                <pre class="code-block"><code>
-# Fragmento del bridge de datos entre Streamlit y React
+                <section class="detail-section">
+                    <h2>¿Cómo lo construí?</h2>
+                    <p>Arquitectura híbrida que conecta el poder del ecosistema científico de Python con la fluidez visual del desarrollo web moderno en React:</p>
+                    <div class="code-frame">
+                        <div class="code-frame-header"><span>sip_bridge.py</span><span>PYTHON</span></div>
+                        <pre><code># Fragmento del bridge de datos entre Streamlit y React
 import streamlit as st
 import json
 
@@ -103,23 +104,36 @@ def render_react_dashboard(dataframe):
     &lt;/script&gt;
     &lt;iframe src="./index.html" style="width:100%; height:800px; border:none;"&gt;&lt;/iframe&gt;
     """
-    st.components.v1.html(html_content, height=820)
-                </code></pre>
+    st.components.v1.html(html_content, height=820)</code></pre>
+                    </div>
+                </section>
+
+                <section class="detail-section">
+                    <h2>Impacto y Despliegue</h2>
+                    <div class="callout-box">
+                        <strong>DESPLIEGUE EN PRODUCCIÓN</strong>
+                        <p>El proyecto se encuentra desplegado y accesible públicamente en la nube de Streamlit, sirviendo como herramienta de referencia para análisis rápido de datos en entornos académicos y corporativos.</p>
+                    </div>
+                </section>
+                </div>
             </div>
+        </main>
 
-            <div class="blog-section">
-                <h2>Impacto y Despliegue</h2>
-                <p>
-                    El proyecto se encuentra desplegado y accesible públicamente en la nube de Streamlit, sirviendo como herramienta de referencia para análisis rápido de datos en entornos académicos y corporativos.
-                </p>
-            </div>
-        </div>
-    </section>
+        <footer class="footer">
+            <a class="wordmark" href="../index.html">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
+            </a>
+            <span>DISEÑADO CON CURIOSIDAD · © 2026</span>
+            <a href="#top">VOLVER ARRIBA ↑</a>
+        </footer>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </div>
 
-    <footer>
-        <p>&copy; 2026 Emmanuel Urbina Guerrero. Diseñado y desarrollado con pasión.</p>
-    </footer>
-
-    <script src="../script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="../script.js" defer></script>
+    <script type="module" src="../js/detail-page.js"></script>
+    <script type="module" src="../js/telemetry.js"></script>
 </body>
 </html>

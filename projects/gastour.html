@@ -1,103 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GasTour Android App | Blog de Proyecto</title>
-    <link rel="stylesheet" href="../style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080711">
+    <meta name="description" content="Aplicación móvil Android nativa en Kotlin y Jetpack Compose para planificación de rutas, cálculo de combustible y garaje de vehículos.">
+    <title>GasTour Android App | Emmanuel Urbina</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+    <div class="site-shell" id="top">
+        <canvas class="universe" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="cursor-glow" aria-hidden="true"></div>
 
-    <header>
-        <nav class="nav-container">
-            <a href="../index.html" class="logo">
-                <img class="logo-img" src="../img/logoLanding.png" alt="Logo Emmanuel">
+        <header class="topbar">
+            <a class="wordmark" href="../index.html" aria-label="Emmanuel, inicio">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
             </a>
-            <ul class="nav-links">
-                <li><a href="../index.html#sobre-mi">Inicio</a></li>
-                <li><a href="../index.html#proyectos">Proyectos</a></li>
-                <li><a href="../index.html#eventos">Eventos</a></li>
-                <li><a href="../index.html#certificaciones">Certificaciones</a></li>
-            </ul>
-            <button class="nav-toggle" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </nav>
-    </header>
-
-    <section style="padding-top: 7rem;">
-        <div class="blog-header-nav">
-            <a href="../index.html#proyectos" class="btn-back">
-                &#8592; Volver a Proyectos
-            </a>
-        </div>
-
-        <article class="blog-hero">
-            <span class="blog-category-tag">Android & Mobile Navigation</span>
-            <h1 class="blog-title">GasTour - Calculadora Inteligente de Rutas y Gasolina</h1>
-            <p class="blog-subtitle">
-                Aplicación móvil Android nativa construida en Kotlin con Jetpack Compose para la planificación de viajes por carretera, estimación precisa de costos de combustible por vehículo, gestión de rutas favoritas y mapa interactivo.
-            </p>
-            <div class="blog-meta-group">
-                <div class="tech-grid">
-                    <span class="tech-badge-large">Android Studio</span>
-                    <span class="tech-badge-large">Kotlin</span>
-                    <span class="tech-badge-large">Jetpack Compose</span>
-                    <span class="tech-badge-large">Retrofit 2</span>
-                    <span class="tech-badge-large">StateFlow / ViewModel</span>
-                    <span class="tech-badge-large">MapWebView</span>
-                    <span class="tech-badge-large">TokenManager</span>
-                </div>
-                <a href="https://github.com/EmmanuelEUG/GasTour.git" target="_blank" class="btn-cta" style="margin-left: auto;">
-                    Ver en GitHub &#8599;
+            <nav aria-label="Navegación principal">
+                <a href="../index.html#manifiesto">Enfoque</a>
+                <a href="../index.html#trabajo">Trabajo</a>
+                <a href="../index.html#trayectoria">Trayectoria</a>
+                <a href="../blog/index.html">Blog</a>
+            </nav>
+            <div class="topbar-actions">
+                <a class="contact-link" href="mailto:emmanuel.urbina.guerrero@gmail.com">
+                    <span>Hablemos</span><span aria-hidden="true">↗</span>
                 </a>
+                <button class="topbar-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
             </div>
-        </article>
+        </header>
 
-        <div class="blog-content">
-            <div class="blog-section">
-                <h2>¿Qué hace el proyecto?</h2>
-                <p>
-                    <strong>GasTour</strong> es una solución de movilidad diseñada para conductores y viajeros que desean optimizar sus gastos de transporte. Al ingresar el origen, destino y el modelo de vehículo registrado, la aplicación calcula el rendimiento real de combustible (km/l), el volumen total de litros requeridos y el presupuesto financiero estimado para el viaje.
-                </p>
-                <div class="feature-list">
-                    <div class="feature-item">
-                        <h4>Planificación de Rutas y Mapa Interactivo</h4>
-                        <p>Visualización del trayecto optimizado a través de un componente de mapa integrado con geolocalización y cálculo de distancia.</p>
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+            <a href="../index.html#manifiesto">Enfoque</a>
+            <a href="../index.html#trabajo">Trabajo</a>
+            <a href="../index.html#trayectoria">Trayectoria</a>
+            <a href="../blog/index.html">Blog</a>
+        </nav>
+
+        <main class="scene detail-shell" data-entity-type="project" data-entity-slug="gastour">
+            <a class="detail-back" href="../index.html#trabajo">← Volver a Proyectos</a>
+
+            <header class="detail-hero">
+                <p class="eyebrow">05 · ANDROID & MOBILE NAVIGATION</p>
+                <h1 class="detail-title">Gas<span>Tour</span></h1>
+                <p class="detail-lede">Aplicación móvil Android nativa construida en Kotlin con Jetpack Compose para la planificación de viajes por carretera, estimación precisa de costos de combustible por vehículo, gestión de rutas favoritas y mapa interactivo.</p>
+                <div class="detail-meta-bar">
+                    <div class="tech-pill-list">
+                        <span class="tech-pill">Android Studio</span>
+                        <span class="tech-pill">Kotlin</span>
+                        <span class="tech-pill">Jetpack Compose</span>
+                        <span class="tech-pill">Retrofit 2</span>
+                        <span class="tech-pill">StateFlow / ViewModel</span>
+                        <span class="tech-pill">MapWebView</span>
+                        <span class="tech-pill">TokenManager</span>
                     </div>
-                    <div class="feature-item">
-                        <h4>Garaje de Vehículos Personalizado</h4>
-                        <p>Permite agregar múltiples vehículos especificando su rendimiento urbano/carretera y tipo de combustible (Magna, Premium, Diésel).</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Historial de Rutas Guardadas</h4>
-                        <p>Almacena las rutas más frecuentes para una rápida reconsulta sin necesidad de volver a calcular datos.</p>
-                    </div>
-                    <div class="feature-item">
-                        <h4>Autenticación JWT y Perfil</h4>
-                        <p>Gestión de sesión segura con almacenamiento de tokens bearer, actualización de contraseña y sincronización en la nube.</p>
+                    <div class="detail-actions">
+                        <a class="button button-primary" href="https://github.com/EmmanuelEUG/GasTour.git" target="_blank" rel="noreferrer">Ver en GitHub <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-            </div>
+            </header>
 
-            <div class="blog-section">
-                <h2>¿Cómo lo construí?</h2>
-                <p>
-                    Arquitectura móvil basada en **MVVM (Model-View-ViewModel)** y diseño declarativo de interfaces con **Jetpack Compose**:
-                </p>
+            <div class="detail-grid is-single">
+                <div class="detail-main">
+                <section class="detail-section">
+                    <h2>¿Qué hace el proyecto?</h2>
+                    <p><strong>GasTour</strong> es una solución de movilidad diseñada para conductores y viajeros que desean optimizar sus gastos de transporte. Al ingresar el origen, destino y el modelo de vehículo registrado, la aplicación calcula el rendimiento real de combustible (km/l), el volumen total de litros requeridos y el presupuesto financiero estimado para el viaje.</p>
+                    <div class="feature-grid">
+                        <article class="feature-card">
+                            <h3>Planificación de Rutas y Mapa Interactivo</h3>
+                            <p>Visualización del trayecto optimizado a través de un componente de mapa integrado con geolocalización y cálculo de distancia.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Garaje de Vehículos Personalizado</h3>
+                            <p>Permite agregar múltiples vehículos especificando su rendimiento urbano/carretera y tipo de combustible (Magna, Premium, Diésel).</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Historial de Rutas Guardadas</h3>
+                            <p>Almacena las rutas más frecuentes para una rápida reconsulta sin necesidad de volver a calcular datos.</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3>Autenticación JWT y Perfil</h3>
+                            <p>Gestión de sesión segura con almacenamiento de tokens bearer, actualización de contraseña y sincronización en la nube.</p>
+                        </article>
+                    </div>
+                </section>
 
-                <p><strong>1. Capa de Red y API Rest (Retrofit 2 + OkHttp Interceptor):</strong></p>
-                <p>
-                    Utilicé <code>Retrofit</code> junto con <code>AuthInterceptor</code> para inyectar automáticamente el token de autorización JWT en cada petición HTTP hacia la API de backend.
-                </p>
-
-                <pre class="code-block"><code>
-// TokenManager y AuthInterceptor en Kotlin
+                <section class="detail-section">
+                    <h2>¿Cómo lo construí?</h2>
+                    <p>Arquitectura móvil basada en <strong>MVVM (Model-View-ViewModel)</strong> y diseño declarativo de interfaces con <strong>Jetpack Compose</strong>:</p>
+                    <h3>1. Capa de Red y API REST (Retrofit 2 + OkHttp Interceptor)</h3>
+                    <p>Utilicé <code>Retrofit</code> junto con <code>AuthInterceptor</code> para inyectar automáticamente el token de autorización JWT en cada petición HTTP hacia la API de backend.</p>
+                    <div class="code-frame">
+                        <div class="code-frame-header"><span>AuthInterceptor.kt</span><span>KOTLIN</span></div>
+                        <pre><code>// TokenManager y AuthInterceptor en Kotlin
 class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val token = tokenManager.getToken()
@@ -107,28 +108,38 @@ class AuthInterceptor(private val tokenManager: TokenManager) : Interceptor {
         }
         return chain.proceed(request.build())
     }
-}
-                </code></pre>
+}</code></pre>
+                    </div>
+                    <h3>2. Interfaz Declarativa moderna (Jetpack Compose)</h3>
+                    <p>Toda la interfaz gráfica está programada en Compose puro con navegación basada en destinos (<code>NavHost</code>), <code>StateFlow</code> para la gestión reactiva del estado de la pantalla (<code>AppUiState</code>) y temas personalizados de Material Design 3.</p>
+                </section>
 
-                <p><strong>2. Interfaz Declarativa moderna (Jetpack Compose):</strong></p>
-                <p>
-                    Toda la interfaz gráfica está programada en Compose puro con navegación basada en destinos (<code>NavHost</code>), <code>StateFlow</code> para la gestión reactiva del estado de la pantalla (<code>AppUiState</code>) y temas personalizados de Material Design 3.
-                </p>
+                <section class="detail-section">
+                    <h2>Impacto</h2>
+                    <div class="callout-box">
+                        <strong>MOVILIDAD INTELIGENTE</strong>
+                        <p>GasTour ayuda a los conductores a planificar viajes largos de forma inteligente, evitando sorpresas presupuestarias en las estaciones de servicio.</p>
+                    </div>
+                </section>
+                </div>
             </div>
+        </main>
 
-            <div class="blog-section">
-                <h2>Impacto</h2>
-                <p>
-                    GasTour ayuda a los conductores a planificar viajes largos de forma inteligente, evitando sorpresas presupuestarias en las estaciones de servicio.
-                </p>
-            </div>
-        </div>
-    </section>
+        <footer class="footer">
+            <a class="wordmark" href="../index.html">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
+            </a>
+            <span>DISEÑADO CON CURIOSIDAD · © 2026</span>
+            <a href="#top">VOLVER ARRIBA ↑</a>
+        </footer>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </div>
 
-    <footer>
-        <p>&copy; 2026 Emmanuel Urbina Guerrero. Diseñado y desarrollado con pasión.</p>
-    </footer>
-
-    <script src="../script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="../script.js" defer></script>
+    <script type="module" src="../js/detail-page.js"></script>
+    <script type="module" src="../js/telemetry.js"></script>
 </body>
 </html>
