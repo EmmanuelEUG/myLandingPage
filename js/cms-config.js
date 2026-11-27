@@ -44,32 +44,44 @@ export function resolveApiBase(
 
 /**
  * Resolves a site-root-relative path ("./img/..."), CMS media path ("/media/..."),
- * or absolute URL cleanly for both root pages and nested subviews.
+ * or allowlisted URL cleanly for both root pages and nested subviews.
  */
 export function resolveAssetUrl(rawUrl, apiBase = '', siteRoot = '.') {
-    const value = String(rawUrl || '').trim();
-    if (!value) return '';
+    const value = String(rawUrl || '')
+        .replace(/[\u0000-\u001f\u007f]/g, '')
+        .trim();
+    if (!value || value.startsWith('//')) return '';
 
-    const lower = value.toLowerCase();
-    if (lower.startsWith('javascript:') || lower.startsWith('vbscript:') || lower.startsWith('data:text/html')) {
-        return '';
-    }
+    const cleanRoot = String(siteRoot || '.').replace(/\/+$/, '');
+    const compact = value.replace(/[\u0000-\u0020]+/g, '');
 
     if (/^https?:\/\//i.test(value)) {
         return value;
     }
 
+    if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(value)) {
+        return value;
+    }
+
     if (value.startsWith('/media/')) {
         const cleanApi = stripTrailingSlashes(apiBase);
-        return cleanApi ? `${cleanApi}${value}` : `${siteRoot.replace(/\/+$/, '')}${value}`;
+        return cleanApi ? `${cleanApi}${value}` : `${cleanRoot}${value}`;
     }
 
     if (value.startsWith('./')) {
-        const cleanRoot = String(siteRoot || '.').replace(/\/+$/, '');
         return cleanRoot === '.' ? value : `${cleanRoot}/${value.slice(2)}`;
     }
 
-    return value;
+    if (value.startsWith('/') || value.startsWith('#')) {
+        return value;
+    }
+
+    const beforeDelimiters = compact.split(/[/?#]/, 1)[0];
+    if (!beforeDelimiters.includes(':')) {
+        return value;
+    }
+
+    return '';
 }
 
 /**

@@ -103,6 +103,31 @@ test('resolveApiBase resolves production meta/config vs localhost vs static orig
     );
 });
 
+test('resolveAssetUrl enforces strict URL allowlist against obfuscated and active schemes', async () => {
+    const { resolveAssetUrl } = await import('../../js/cms-config.js');
+
+    // Unsafe / obfuscated schemes must be rejected
+    assert.equal(resolveAssetUrl('javascript:alert(1)'), '');
+    assert.equal(resolveAssetUrl('java\tscript:alert(1)'), '');
+    assert.equal(resolveAssetUrl('  java\u0000script:alert(1) '), '');
+    assert.equal(resolveAssetUrl('vbscript:msgbox(1)'), '');
+    assert.equal(resolveAssetUrl('data:text/html,<script>alert(1)</script>'), '');
+    assert.equal(resolveAssetUrl('data:image/svg+xml,<svg onload=alert(1)>'), '');
+    assert.equal(resolveAssetUrl('data:image/svg+xml;base64,PHN2Zz4='), '');
+    assert.equal(resolveAssetUrl('data:application/xhtml+xml,<html/>'), '');
+    assert.equal(resolveAssetUrl('//evil.example/phish'), '');
+
+    // Allowlisted URLs resolve properly
+    assert.equal(resolveAssetUrl('https://github.com/EmmanuelEUG'), 'https://github.com/EmmanuelEUG');
+    assert.equal(resolveAssetUrl('http://localhost:8080/media/a.png'), 'http://localhost:8080/media/a.png');
+    assert.equal(resolveAssetUrl('./img/logo-kotlin.svg', '', '..'), '../img/logo-kotlin.svg');
+    assert.equal(resolveAssetUrl('./img/logo-kotlin.svg', '', '.'), './img/logo-kotlin.svg');
+    assert.equal(resolveAssetUrl('/media/cert.png', 'https://api.emmanuel.dev/', '.'), 'https://api.emmanuel.dev/media/cert.png');
+    assert.equal(resolveAssetUrl('/media/cert.png', '', '..'), '../media/cert.png');
+    assert.equal(resolveAssetUrl('#contacto'), '#contacto');
+    assert.equal(resolveAssetUrl('data:image/png;base64,iVBORw0KGgo='), 'data:image/png;base64,iVBORw0KGgo=');
+});
+
 test('createCmsClient fetches API when healthy and falls back to data/*.json on error or timeout', async () => {
     const { createCmsClient } = await import('../../js/cms-client.js');
 
@@ -291,6 +316,33 @@ test('hydrateLanding preserves art_theme, supports 12-project filter toggle, ren
     const blogHtml = nodes['#blog .blog-grid'].innerHTML;
     assert.match(blogHtml, /post-card/);
     assert.match(blogHtml, /arquitectura-naskob-nasa-space-apps/);
+
+    // Credential pointing to CMS-hosted /media/... resolves against apiBase
+    const apiClient = {
+        apiBase: 'https://api.emmanuel.dev',
+        async getPortfolio() {
+            return {
+                ...snapshotPortfolio,
+                credentials: [
+                    {
+                        id: 'cred-media',
+                        year: '2026',
+                        title: 'Certificado CMS Media',
+                        issuer: 'AWS',
+                        url: '/media/cert-aws.pdf',
+                        sort_order: 1,
+                        visible: true
+                    }
+                ],
+                recent_posts: snapshotPosts.slice(0, 3)
+            };
+        }
+    };
+    await hydrateLanding(apiClient, documentObj);
+    assert.match(
+        nodes['#credenciales .credential-list'].innerHTML,
+        /href="https:\/\/api\.emmanuel\.dev\/media\/cert-aws\.pdf"/
+    );
 });
 
 test('detail-page.js renders dynamic project/event views safely and calls refreshPortfolioAnimations', async () => {

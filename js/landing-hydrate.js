@@ -148,9 +148,9 @@ function renderEvents(events, apiBase) {
     }).join('');
 }
 
-function renderCredentials(credentials, fallbackUrl) {
+function renderCredentials(credentials, fallbackUrl, apiBase = '') {
     return credentials.map(cred => {
-        const targetUrl = resolveAssetUrl(cred.url || fallbackUrl || '', '', '.');
+        const targetUrl = resolveAssetUrl(cred.url || fallbackUrl || '', apiBase, '.');
         const titleHtml = targetUrl
             ? `<a href="${escapeHtml(targetUrl)}" target="_blank" rel="noreferrer">${escapeHtml(cred.title)}</a>`
             : escapeHtml(cred.title);
@@ -327,7 +327,7 @@ export async function hydrateLanding(client, documentObj = typeof document !== '
     // 6. Credentials
     const credentialList = documentObj.querySelector('#credenciales .credential-list');
     if (credentialList && credentials.length > 0) {
-        credentialList.innerHTML = renderCredentials(credentials, profile.certificates_folder_url);
+        credentialList.innerHTML = renderCredentials(credentials, profile.certificates_folder_url, apiBase);
     }
     const driveLink = documentObj.querySelector('#credenciales .credentials-drive-link');
     if (driveLink && profile.certificates_folder_url && typeof driveLink.setAttribute === 'function') {
