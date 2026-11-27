@@ -1,0 +1,581 @@
+{
+  "profile": {
+    "eyebrow": "INGENIERÍA DE SOFTWARE · CHIAPAS, MX",
+    "hero_title": "Construyo",
+    "hero_accent": "lo que sigue.",
+    "hero_lede": "Soy Emmanuel Urbina. Convierto problemas complejos en productos digitales claros, útiles y hechos para ir más allá.",
+    "manifesto_kicker": "NO SOLO ESCRIBO CÓDIGO.",
+    "manifesto_title": "Diseño sistemas",
+    "manifesto_accent": "que hacen sentido.",
+    "manifesto_body": "Estudio Ingeniería en Software y me apasiona resolver retos con pensamiento algorítmico, arquitectura cuidadosa y atención a cada detalle. Del primer boceto al último commit, busco que la tecnología se sienta natural.",
+    "certificates_folder_url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+    "github_url": "https://github.com/EmmanuelEUG",
+    "email": "emmanuel.urbina.guerrero@gmail.com"
+  },
+  "skills": [
+    {
+      "id": "skill-java",
+      "name": "Java",
+      "category_label": "BACKEND · SYSTEMS",
+      "icon_url": "./img/logojava.png",
+      "sort_order": 1,
+      "visible": true
+    },
+    {
+      "id": "skill-python",
+      "name": "Python",
+      "category_label": "AI · AUTOMATION",
+      "icon_url": "./img/logopython.png",
+      "sort_order": 2,
+      "visible": true
+    },
+    {
+      "id": "skill-kotlin",
+      "name": "Kotlin",
+      "category_label": "ANDROID · MODERN JVM",
+      "icon_url": "./img/logo-kotlin.svg",
+      "sort_order": 3,
+      "visible": true
+    },
+    {
+      "id": "skill-c",
+      "name": "C",
+      "category_label": "ALGORITHMS",
+      "icon_url": "./img/logoc.png",
+      "sort_order": 4,
+      "visible": true
+    },
+    {
+      "id": "skill-csharp",
+      "name": "C#",
+      "category_label": "DESKTOP · .NET",
+      "icon_url": "./img/logocsharp.png",
+      "sort_order": 5,
+      "visible": true
+    },
+    {
+      "id": "skill-js",
+      "name": "JavaScript",
+      "category_label": "WEB · INTERACTION",
+      "icon_url": "./img/logojs.png",
+      "sort_order": 6,
+      "visible": true
+    },
+    {
+      "id": "skill-cpp",
+      "name": "C++",
+      "category_label": "PERFORMANCE",
+      "icon_url": "./img/logoc++.png",
+      "sort_order": 7,
+      "visible": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-naskob",
+      "slug": "naskob",
+      "title": "NasKob · Rotación Resiliente",
+      "subtitle": "NASA Space Apps Challenge 2026 — Mención Honorífica",
+      "summary": "Plataforma agroclimática offline-first con series satelitales NASA POWER & GPM IMERG (2001–2025), simulación Monte Carlo (B=1000) y explicabilidad agronómica con Gemini Flash Lite.",
+      "category_tag": "FULL-STACK & IA · AGROCLIMA",
+      "stack_tags": [
+        "React 19",
+        "TypeScript 5.7",
+        "Vite 6 · PWA",
+        "FastAPI 0.163",
+        "SQLAlchemy 2.1",
+        "NASA POWER & GPM IMERG",
+        "Monte Carlo (B=1000)",
+        "Gemini Flash Lite"
+      ],
+      "art_theme": "naskob",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Repo Frontend (naskob-frontend)",
+          "url": "https://github.com/EmmanuelEUG/naskob-frontend.git"
+        },
+        {
+          "label": "Repo Backend API (naskov-api)",
+          "url": "https://github.com/EmmanuelEUG/naskov-api.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/naskob.html",
+      "featured": true,
+      "sort_order": 1,
+      "visible": true
+    },
+    {
+      "id": "proj-elevador-inclusivo",
+      "slug": "elevador-inclusivo",
+      "title": "Elevador Inclusivo",
+      "subtitle": "IoT & Visión por Computadora",
+      "summary": "Control gestual con MediaPipe/OpenCV y reconocimiento de voz bilingüe conectado a Arduino para una experiencia de elevación más accesible.",
+      "category_tag": "IOT & VISIÓN · ACCESIBILIDAD",
+      "stack_tags": [
+        "Python 3.13",
+        "OpenCV",
+        "MediaPipe",
+        "PyQt5",
+        "Arduino / Serial",
+        "SpeechRecognition",
+        "pyttsx3"
+      ],
+      "art_theme": "elevator",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/Control_Elevador.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/elevador-inclusivo.html",
+      "featured": true,
+      "sort_order": 2,
+      "visible": true
+    },
+    {
+      "id": "proj-sam",
+      "slug": "sam",
+      "title": "SAM · Smart Apiary Monitoring",
+      "subtitle": "Monitoreo IoT & Full-Stack Platform",
+      "summary": "Monitoreo IoT con ESP32, API REST en Javalin, backend Java multihilo y dashboard analítico para convertir datos de colmenas en decisiones.",
+      "category_tag": "IOT & VISIÓN · FULL-STACK",
+      "stack_tags": [
+        "Java 17",
+        "Javalin REST API",
+        "ESP32 IoT",
+        "MySQL",
+        "JavaScript ES6",
+        "Chart.js",
+        "BCrypt Auth"
+      ],
+      "art_theme": "sam",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/SAM-smart-apiary-monitoring-.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/sam.html",
+      "featured": true,
+      "sort_order": 3,
+      "visible": true
+    },
+    {
+      "id": "proj-taskflow",
+      "slug": "taskflow",
+      "title": "TaskFlow",
+      "subtitle": "Gestor de Tareas para Escritorio",
+      "summary": "Aplicación de escritorio construida con Electron, React, TypeScript y Tailwind CSS para gestión de tareas con analíticas y almacenamiento local.",
+      "category_tag": "ESCRITORIO & LINUX · PRODUCTIVIDAD",
+      "stack_tags": [
+        "Electron",
+        "React 18",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vite",
+        "Recharts",
+        "Electron Store"
+      ],
+      "art_theme": "task",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/TaskFlow.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/taskflow.html",
+      "featured": true,
+      "sort_order": 4,
+      "visible": true
+    },
+    {
+      "id": "proj-sip",
+      "slug": "statistical-intelligence-platform",
+      "title": "Statistical Intelligence Platform",
+      "subtitle": "Data Science & Web Analytics",
+      "summary": "Plataforma analítica híbrida full-stack con Python/Streamlit y React para transformar datasets complejos en dashboards ejecutivos accionables.",
+      "category_tag": "DATOS & ANALÍTICA · FULL-STACK",
+      "stack_tags": [
+        "Python 3.12",
+        "Streamlit",
+        "React",
+        "GSAP Animations",
+        "Pandas",
+        "Tailwind CSS"
+      ],
+      "art_theme": "data",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/Statistical-Intelligence-Platform.git"
+        }
+      ],
+      "demo_url": "https://statistical-intelligence-platform-6cvpu8huvspr9udurfufrm.streamlit.app/",
+      "detail_url": "./projects/statistical-intelligence-platform.html",
+      "featured": true,
+      "sort_order": 5,
+      "visible": true
+    },
+    {
+      "id": "proj-gastour",
+      "slug": "gastour",
+      "title": "GasTour",
+      "subtitle": "Android & Mobile Navigation",
+      "summary": "Aplicación Android nativa en Kotlin y Jetpack Compose para planificar viajes por carretera con cálculo de combustible, vehículos y rutas favoritas.",
+      "category_tag": "ANDROID & KOTLIN · MOVILIDAD",
+      "stack_tags": [
+        "Android Studio",
+        "Kotlin",
+        "Jetpack Compose",
+        "Retrofit 2",
+        "StateFlow / ViewModel",
+        "MapWebView"
+      ],
+      "art_theme": "route",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/GasTour.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/gastour.html",
+      "featured": true,
+      "sort_order": 6,
+      "visible": true
+    },
+    {
+      "id": "proj-wallpaper-picker",
+      "slug": "wallpaper-picker",
+      "title": "Wallpaper Picker",
+      "subtitle": "Linux Desktop & GTK4 UI",
+      "summary": "Herramienta nativa en GTK4 y libadwaita para previsualizar miniaturas de video y aplicar fondos animados en Hyprland vía mpvpaper.",
+      "category_tag": "ESCRITORIO & LINUX · HYPRLAND",
+      "stack_tags": [
+        "Python 3.11+",
+        "GTK4",
+        "libadwaita",
+        "mpvpaper",
+        "FFmpeg",
+        "PyGObject"
+      ],
+      "art_theme": "wallpaper",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/wallpapers-hyperland.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/wallpaper-picker.html",
+      "featured": true,
+      "sort_order": 7,
+      "visible": true
+    },
+    {
+      "id": "proj-varroadosecalc",
+      "slug": "varroadosecalc",
+      "title": "VarroaDoseCalc",
+      "subtitle": "Android & Agricultura de Precisión",
+      "summary": "App Android nativa en Kotlin y Jetpack Compose que calcula dosis exactas de acaricidas para el control de Varroa destructor según el peso de cada colmena.",
+      "category_tag": "ANDROID & KOTLIN · PRECISIÓN",
+      "stack_tags": [
+        "Android Studio",
+        "Kotlin",
+        "Jetpack Compose",
+        "Material Design 3",
+        "ViewModel",
+        "StateFlow"
+      ],
+      "art_theme": "cosmic",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/VarroaDoseCalc.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/varroadosecalc.html",
+      "featured": false,
+      "sort_order": 8,
+      "visible": true
+    },
+    {
+      "id": "proj-bayes-iq",
+      "slug": "bayes-iq",
+      "title": "BayesIQ Analytics",
+      "subtitle": "Inferencia Estadística & Probabilidad",
+      "summary": "Plataforma de análisis predictivo e inferencia bayesiana con Python, SciPy y Scikit-Learn para actualización de creencias y decisiones bajo incertidumbre.",
+      "category_tag": "DATOS & ANALÍTICA · PROBABILIDAD",
+      "stack_tags": [
+        "Python",
+        "Pandas",
+        "SciPy",
+        "Scikit-Learn",
+        "JavaScript"
+      ],
+      "art_theme": "cosmic",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/BayesIQ.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/bayes-iq.html",
+      "featured": false,
+      "sort_order": 9,
+      "visible": true
+    },
+    {
+      "id": "proj-dentihuesos",
+      "slug": "dentihuesos",
+      "title": "DentiHuesos",
+      "subtitle": "Escritorio & Gestión Médica",
+      "summary": "Aplicación de escritorio en C# y .NET Framework para administrar consultorios dentales: expediente clínico, citas, tratamientos e inventario.",
+      "category_tag": "ESCRITORIO & LINUX · C# .NET",
+      "stack_tags": [
+        "C#",
+        ".NET Framework",
+        "Windows Forms",
+        "MySQL Connector",
+        "ADO.NET"
+      ],
+      "art_theme": "cosmic",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/DentiHuesos.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/dentihuesos.html",
+      "featured": false,
+      "sort_order": 10,
+      "visible": true
+    },
+    {
+      "id": "proj-forcequit",
+      "slug": "forcequit",
+      "title": "ForceQuit",
+      "subtitle": "Hyprland Process Manager",
+      "summary": "Utilidad gráfica ultraligera en Python y PyQt6 diseñada para Arch Linux y Hyprland que permite inspeccionar y finalizar procesos bloqueados al instante.",
+      "category_tag": "ESCRITORIO & LINUX · SYSTEM TOOLS",
+      "stack_tags": [
+        "Python 3",
+        "PyQt6",
+        "Hyprland (hyprctl)",
+        "psutil",
+        "QSS"
+      ],
+      "art_theme": "cosmic",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/ForceQuit.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/forcequit.html",
+      "featured": false,
+      "sort_order": 11,
+      "visible": true
+    },
+    {
+      "id": "proj-el-bueno-el-malo-y-el-pixeleado",
+      "slug": "el-bueno-el-malo-y-el-pixeleado",
+      "title": "El Bueno, El Malo y El Pixeleado",
+      "subtitle": "Desarrollo de Videojuegos C++",
+      "summary": "Videojuego arcade multijugador local en consola pura C++ con hilos concurrentes std::thread y matriz dinámica 8x8 para dos jugadores en un mismo teclado.",
+      "category_tag": "SISTEMAS & C++ · CONSOLA ARCADE",
+      "stack_tags": [
+        "C++11 / C++17",
+        "std::thread",
+        "std::chrono",
+        "Matriz Dinámica",
+        "Consola"
+      ],
+      "art_theme": "cosmic",
+      "cover_image": "",
+      "repo_links": [
+        {
+          "label": "Ver en GitHub",
+          "url": "https://github.com/EmmanuelEUG/El-Bueno-El-Malo-y-El-Pixeleado.git"
+        }
+      ],
+      "demo_url": "",
+      "detail_url": "./projects/el-bueno-el-malo-y-el-pixeleado.html",
+      "featured": false,
+      "sort_order": 12,
+      "visible": true
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-nasa-space-apps-2026",
+      "slug": "nasa-space-apps-2026",
+      "title": "NASA Space Apps Challenge 2026",
+      "location_year": "CHIAPAS · 2026",
+      "badge": "Mención Honorífica",
+      "summary": "Mención Honorífica en Sede Chiapas desarrollando NasKob · Rotación Resiliente con datos satelitales NASA POWER y GPM IMERG.",
+      "image_url": "",
+      "detail_url": "./events/nasa-space-apps-2026.html",
+      "sort_order": 1,
+      "visible": true
+    },
+    {
+      "id": "evt-qiskit-fall-fest-2025",
+      "slug": "qiskit-fall-fest-2025",
+      "title": "Qiskit Fall Fest",
+      "location_year": "TUXTLA GUTIÉRREZ · 2025",
+      "badge": "IBM Quantum",
+      "summary": "Cuatro semanas explorando computación cuántica con Qiskit en el Planetario de Tuxtla Gutiérrez.",
+      "image_url": "./img/kiskitFallFest.png",
+      "detail_url": "./events/qiskit-fall-fest-2025.html",
+      "sort_order": 2,
+      "visible": true
+    },
+    {
+      "id": "evt-aniei-hackathon-2024",
+      "slug": "aniei-hackathon-2024",
+      "title": "ANIEI Hackathon",
+      "location_year": "GUADALAJARA · 2024",
+      "badge": "Top 29 Nacional",
+      "summary": "Representando a Chiapas en programación competitiva · Lugar 29 a nivel nacional.",
+      "image_url": "./img/congresoaniei.jpeg",
+      "detail_url": "./events/aniei-hackathon-2024.html",
+      "sort_order": 3,
+      "visible": true
+    }
+  ],
+  "credentials": [
+    {
+      "id": "cred-1",
+      "year": "2026",
+      "title": "Operating Systems Support",
+      "issuer": "CISCO NETWORKING ACADEMY",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 1,
+      "visible": true
+    },
+    {
+      "id": "cred-2",
+      "year": "2026",
+      "title": "Operating Systems Basics",
+      "issuer": "CISCO NETWORKING ACADEMY",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 2,
+      "visible": true
+    },
+    {
+      "id": "cred-3",
+      "year": "2025",
+      "title": "AWS Academy Graduate — Cloud Foundations",
+      "issuer": "AMAZON WEB SERVICES",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 3,
+      "visible": true
+    },
+    {
+      "id": "cred-4",
+      "year": "2025",
+      "title": "Qiskit Fall Fest — Certificate of Participation",
+      "issuer": "IBM QUANTUM",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 4,
+      "visible": true
+    },
+    {
+      "id": "cred-5",
+      "year": "2025",
+      "title": "Python",
+      "issuer": "SANTANDER OPEN ACADEMY",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 5,
+      "visible": true
+    },
+    {
+      "id": "cred-6",
+      "year": "2025",
+      "title": "Networking Basics",
+      "issuer": "CISCO NETWORKING ACADEMY",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 6,
+      "visible": true
+    },
+    {
+      "id": "cred-7",
+      "year": "2025",
+      "title": "Reglas de la IA: cómo usarla sin correr riesgos legales",
+      "issuer": "SANTANDER OPEN ACADEMY",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 7,
+      "visible": true
+    },
+    {
+      "id": "cred-8",
+      "year": "2024",
+      "title": "Introduction to Computer Vision with TensorFlow",
+      "issuer": "MICROSOFT LEARN STUDENT AMBASSADOR",
+      "url": "https://drive.google.com/drive/folders/15ldiQJsAP71DhlpqLGA1FNK6AiKXH-TG?usp=sharing",
+      "sort_order": 8,
+      "visible": true
+    }
+  ],
+  "recent_posts": [
+    {
+      "id": "post-naskob-nasa",
+      "slug": "arquitectura-naskob-nasa-space-apps",
+      "title": "Cómo diseñamos NasKob para NASA Space Apps 2026: datos satelitales, Monte Carlo y PWA offline-first",
+      "excerpt": "Arquitectura técnica detrás de NasKob · Rotación Resiliente: ingesta NASA POWER + GPM IMERG, regla agronómica RC5, simulación estocástica B=1000 y sincronización sin señal en campo.",
+      "category": "Arquitectura",
+      "tags": ["NASA Space Apps", "FastAPI", "PWA", "Monte Carlo"],
+      "status": "published",
+      "cover_image": "./img/logo-naskob.png",
+      "author": "Emmanuel Urbina Guerrero",
+      "reading_time_min": 6,
+      "published_at": "2026-10-18T14:00:00Z"
+    },
+    {
+      "id": "post-hexagonal-fastapi",
+      "slug": "arquitectura-hexagonal-fastapi",
+      "title": "Arquitectura Hexagonal en FastAPI: aislando el dominio de SQLAlchemy, AWS S3 y HTTP",
+      "excerpt": "Cómo estructurar puertos y adaptadores en Python para que las reglas de negocio tengan cero imports de frameworks y puedan probarse en milisegundos.",
+      "category": "Backend",
+      "tags": ["FastAPI", "Hexagonal", "Python", "AWS"],
+      "status": "published",
+      "cover_image": "",
+      "author": "Emmanuel Urbina Guerrero",
+      "reading_time_min": 5,
+      "published_at": "2026-11-04T16:30:00Z"
+    },
+    {
+      "id": "post-kotlin-compose",
+      "slug": "kotlin-compose-offline-first",
+      "title": "Kotlin y Jetpack Compose en campo: diseño de estado reactivo y apps resilientes para Android",
+      "excerpt": "Lecciones construyendo GasTour y VarroaDoseCalc: StateFlow unidireccional, validación determinista y UX clara cuando la conectividad es intermitente.",
+      "category": "Android & Kotlin",
+      "tags": ["Kotlin", "Jetpack Compose", "Android", "Offline-First"],
+      "status": "published",
+      "cover_image": "./img/logo-kotlin.svg",
+      "author": "Emmanuel Urbina Guerrero",
+      "reading_time_min": 5,
+      "published_at": "2026-11-19T11:15:00Z"
+    }
+  ]
+}
