@@ -1,0 +1,3 @@
+# Optional PostgreSQL driver for production / AWS RDS deployments
+# Install with: pip install -r requirements-postgres.txt
+psycopg[binary]>=3.2.0
