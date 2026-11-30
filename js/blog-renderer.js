@@ -29,10 +29,14 @@ function normalizeTextForSearch(value) {
         .toLowerCase();
 }
 
+function safeFromCodePoint(cp) {
+    return Number.isFinite(cp) && cp >= 0 && cp <= 0x10FFFF ? String.fromCodePoint(cp) : '';
+}
+
 function decodeHtmlEntities(value) {
     return String(value || '')
-        .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-        .replace(/&#([0-9]+);?/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+        .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => safeFromCodePoint(parseInt(hex, 16)))
+        .replace(/&#([0-9]+);?/g, (_, dec) => safeFromCodePoint(parseInt(dec, 10)))
         .replace(/&colon;/gi, ':')
         .replace(/&tab;/gi, '\t')
         .replace(/&newline;/gi, '\n')

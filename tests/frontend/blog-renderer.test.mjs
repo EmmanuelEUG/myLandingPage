@@ -396,3 +396,88 @@ test('blog-page.js hydrates index filters/search and post TOC/SEO metadata safel
     assert.ok(parsed.tags.includes('Monte Carlo'));
     assert.match(parsed.content_markdown, /## El problema en campo/);
 });
+
+test('sanitizeHtml handles out-of-range numeric HTML entities without throwing RangeError', () => {
+    assert.doesNotThrow(() => {
+        const decOut = sanitizeHtml('<a href="&#9999999;">x</a><img src="&#999999999999999999999999;">');
+        assert.match(decOut, /<a>x<\/a>/);
+        assert.equal(/RangeError/i.test(decOut), false);
+
+        const hexOut = sanitizeHtml('<a href="&#x110000;">y</a><a href="&#xFFFFFFFF;">z</a>');
+        assert.match(hexOut, /<a>y<\/a>/);
+        assert.match(hexOut, /<a>z<\/a>/);
+    });
+});
+
+test('hydrateBlogIndexPage preserves static fallback .post-card nodes when listPosts rejects', async () => {
+    const initialCardsHtml = [
+        '<a class="post-card" href="./post.html?slug=post-1"><h3>Post 1</h3></a>',
+        '<a class="post-card" href="./post.html?slug=post-2"><h3>Post 2</h3></a>',
+        '<a class="post-card" href="./post.html?slug=post-3"><h3>Post 3</h3></a>'
+    ].join('');
+    const initialPillsHtml = '<button class="filter-pill is-active" type="button" data-category="all" aria-pressed="true">Todos</button>';
+
+    const gridEl = {
+        innerHTML: initialCardsHtml,
+        children: [
+            { classList: { contains: cls => cls === 'post-card' } },
+            { classList: { contains: cls => cls === 'post-card' } },
+            { classList: { contains: cls => cls === 'post-card' } }
+        ],
+        querySelectorAll(sel) {
+            return sel === '.post-card' ? this.children : [];
+        },
+        addEventListener() {}
+    };
+    const pillsEl = { innerHTML: initialPillsHtml, addEventListener() {} };
+    const countEl = { textContent: 'Cargando…' };
+    const searchEl = { value: '', addEventListener() {} };
+
+    let refreshCount = 0;
+    const doc = {
+        querySelector(sel) {
+            if (sel === '#blog-grid') return gridEl;
+            if (sel === '.filter-pills') return pillsEl;
+            if (sel === '.blog-count') return countEl;
+            if (sel === '.blog-search-input') return searchEl;
+            return null;
+        }
+    };
+    const win = {
+        location: { search: '' },
+        refreshPortfolioAnimations() { refreshCount += 1; }
+    };
+    const failingClient = {
+        apiBase: '',
+        async listPosts() {
+            throw new Error('Network unavailable');
+        }
+    };
+
+    const result = await hydrateBlogIndexPage(failingClient, doc, win);
+    assert.deepEqual(result, []);
+    assert.equal(gridEl.innerHTML, initialCardsHtml);
+    assert.equal(pillsEl.innerHTML, initialPillsHtml);
+    assert.equal(countEl.textContent, '3 artículos');
+    assert.equal(refreshCount, 1);
+
+    // When there are no pre-rendered fallback cards, failure still shows empty-state cleanly
+    const emptyGridEl = {
+        innerHTML: '',
+        children: [],
+        querySelectorAll: () => [],
+        addEventListener() {}
+    };
+    const emptyDoc = {
+        querySelector(sel) {
+            if (sel === '#blog-grid') return emptyGridEl;
+            if (sel === '.filter-pills') return pillsEl;
+            if (sel === '.blog-count') return countEl;
+            if (sel === '.blog-search-input') return searchEl;
+            return null;
+        }
+    };
+    await hydrateBlogIndexPage(failingClient, emptyDoc, win);
+    assert.match(emptyGridEl.innerHTML, /class="empty-state"/);
+    assert.equal(countEl.textContent, '0 artículos');
+});

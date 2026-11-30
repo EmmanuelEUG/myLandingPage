@@ -23,6 +23,35 @@ function callRefreshAnimations(win) {
     }
 }
 
+function countStaticFallbackCards(gridEl) {
+    if (!gridEl) return 0;
+    if (typeof gridEl.querySelectorAll === 'function') {
+        const cards = gridEl.querySelectorAll('.post-card');
+        if (cards && cards.length > 0) return cards.length;
+    }
+    if (gridEl.children && gridEl.children.length > 0) {
+        let count = 0;
+        for (const child of Array.from(gridEl.children)) {
+            if (child && child.classList && typeof child.classList.contains === 'function' && child.classList.contains('post-card')) {
+                count += 1;
+            }
+        }
+        if (count > 0) return count;
+    }
+    if (typeof gridEl.innerHTML === 'string') {
+        const classAttrs = gridEl.innerHTML.match(/\bclass\s*=\s*(?:"[^"]*"|'[^']*')/gi) || [];
+        let count = 0;
+        for (const attr of classAttrs) {
+            const valMatch = attr.match(/["']([^"']*)["']/);
+            if (valMatch && valMatch[1].trim().split(/\s+/).includes('post-card')) {
+                count += 1;
+            }
+        }
+        if (count > 0) return count;
+    }
+    return 0;
+}
+
 export function parseMarkdownDocument(rawText, slug = '') {
     const raw = String(rawText || '');
     const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -160,11 +189,24 @@ export async function hydrateBlogIndexPage(
     }
 
     let posts = [];
+    let listPostsFailed = false;
     try {
-        posts = await client.listPosts();
+        const fetched = await client.listPosts();
+        posts = Array.isArray(fetched) ? fetched : [];
     } catch {
+        listPostsFailed = true;
         posts = [];
     }
+
+    const fallbackCardCount = listPostsFailed ? countStaticFallbackCards(gridEl) : 0;
+    if (listPostsFailed && fallbackCardCount > 0) {
+        if (countEl) {
+            countEl.textContent = fallbackCardCount === 1 ? '1 artículo' : `${fallbackCardCount} artículos`;
+        }
+        callRefreshAnimations(windowObj);
+        return [];
+    }
+
     const publishedPosts = filterPosts(posts, {});
 
     const renderView = () => {
