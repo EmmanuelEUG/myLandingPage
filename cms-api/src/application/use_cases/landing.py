@@ -19,6 +19,7 @@ from domain.entities import (
 from domain.errors import ConflictError, NotFoundError, ValidationDomainError
 from domain.value_objects import Slug
 
+from ._payload import pick_bool, pick_str, pick_str_list
 from .posts import serialize_post_detail, serialize_post_summary
 
 VALID_SECTIONS = ("skills", "projects", "events", "credentials")
@@ -46,8 +47,20 @@ def _resolve_item_slug(
 def _resolve_sort_order(
     payload: dict[str, Any], existing_order: int | None, current_items: list[Any]
 ) -> int:
-    if "sort_order" in payload and payload["sort_order"] is not None:
-        return int(payload["sort_order"])
+    raw = payload.get("sort_order")
+    if raw is not None:
+        if isinstance(raw, bool):
+            raise ValidationDomainError(
+                "sort_order must be an integer, not a boolean."
+            )
+        if isinstance(raw, int):
+            return raw
+        if isinstance(raw, str):
+            try:
+                return int(raw.strip())
+            except ValueError as exc:
+                raise ValidationDomainError(f"Invalid sort_order '{raw}'.") from exc
+        raise ValidationDomainError(f"Invalid sort_order '{raw}'.")
     if existing_order is not None:
         return existing_order
     return max((item.sort_order for item in current_items), default=0) + 1
@@ -124,27 +137,29 @@ class UpdateProfile:
     def execute(self, payload: dict[str, Any]) -> LandingProfile:
         existing = self.landing_repo.get_profile() or LandingProfile()
         updated = LandingProfile(
-            eyebrow=str(payload.get("eyebrow", existing.eyebrow)),
-            hero_title=str(payload.get("hero_title", existing.hero_title)),
-            hero_accent=str(payload.get("hero_accent", existing.hero_accent)),
-            hero_lede=str(payload.get("hero_lede", existing.hero_lede)),
-            manifesto_kicker=str(
-                payload.get("manifesto_kicker", existing.manifesto_kicker)
+            eyebrow=pick_str(payload, "eyebrow", existing.eyebrow),
+            hero_title=pick_str(payload, "hero_title", existing.hero_title),
+            hero_accent=pick_str(payload, "hero_accent", existing.hero_accent),
+            hero_lede=pick_str(payload, "hero_lede", existing.hero_lede),
+            manifesto_kicker=pick_str(
+                payload, "manifesto_kicker", existing.manifesto_kicker
             ),
-            manifesto_title=str(
-                payload.get("manifesto_title", existing.manifesto_title)
+            manifesto_title=pick_str(
+                payload, "manifesto_title", existing.manifesto_title
             ),
-            manifesto_accent=str(
-                payload.get("manifesto_accent", existing.manifesto_accent)
+            manifesto_accent=pick_str(
+                payload, "manifesto_accent", existing.manifesto_accent
             ),
-            manifesto_body=str(payload.get("manifesto_body", existing.manifesto_body)),
-            certificates_folder_url=str(
-                payload.get(
-                    "certificates_folder_url", existing.certificates_folder_url
-                )
+            manifesto_body=pick_str(
+                payload, "manifesto_body", existing.manifesto_body
             ),
-            github_url=str(payload.get("github_url", existing.github_url)),
-            email=str(payload.get("email", existing.email)),
+            certificates_folder_url=pick_str(
+                payload,
+                "certificates_folder_url",
+                existing.certificates_folder_url,
+            ),
+            github_url=pick_str(payload, "github_url", existing.github_url),
+            email=pick_str(payload, "email", existing.email),
         )
         return self.landing_repo.save_profile(updated)
 
@@ -179,19 +194,19 @@ class UpsertSectionItem:
         existing = next((i for i in items if i.id == resolved_id), None)
         item = SkillItem(
             id=resolved_id,
-            name=str(payload.get("name", existing.name if existing else "")),
-            category_label=str(
-                payload.get(
-                    "category_label", existing.category_label if existing else ""
-                )
+            name=pick_str(payload, "name", existing.name if existing else ""),
+            category_label=pick_str(
+                payload, "category_label", existing.category_label if existing else ""
             ),
-            icon_url=str(
-                payload.get("icon_url", existing.icon_url if existing else "")
+            icon_url=pick_str(
+                payload, "icon_url", existing.icon_url if existing else ""
             ),
             sort_order=_resolve_sort_order(
                 payload, existing.sort_order if existing else None, items
             ),
-            visible=bool(payload.get("visible", existing.visible if existing else True)),
+            visible=pick_bool(
+                payload, "visible", existing.visible if existing else True
+            ),
         )
         return self.landing_repo.save_skill(item)
 
@@ -200,7 +215,7 @@ class UpsertSectionItem:
     ) -> ProjectItem:
         items = self.landing_repo.list_projects()
         existing = next((i for i in items if i.id == resolved_id), None)
-        title = str(payload.get("title", existing.title if existing else ""))
+        title = pick_str(payload, "title", existing.title if existing else "")
         slug = _resolve_item_slug(
             payload, title, existing.slug if existing else None
         )
@@ -208,16 +223,15 @@ class UpsertSectionItem:
         if other is not None and other.id != resolved_id:
             raise ConflictError(f"A project with slug '{slug}' already exists.")
 
-        stack_tags = [
-            str(tag)
-            for tag in (
-                payload.get("stack_tags", existing.stack_tags if existing else []) or []
-            )
-        ]
-        raw_links = payload.get("repo_links", existing.repo_links if existing else [])
+        stack_tags = pick_str_list(
+            payload, "stack_tags", existing.stack_tags if existing else []
+        )
+        raw_links = payload.get("repo_links")
+        if raw_links is None:
+            raw_links = existing.repo_links if existing else []
         repo_links = [
             {str(k): str(v) for k, v in link.items()}
-            for link in (raw_links or [])
+            for link in raw_links
             if isinstance(link, dict)
         ]
 
@@ -225,41 +239,43 @@ class UpsertSectionItem:
             id=resolved_id,
             slug=slug,
             title=title,
-            subtitle=str(
-                payload.get("subtitle", existing.subtitle if existing else "")
+            subtitle=pick_str(
+                payload, "subtitle", existing.subtitle if existing else ""
             ),
-            summary=str(payload.get("summary", existing.summary if existing else "")),
-            category_tag=str(
-                payload.get("category_tag", existing.category_tag if existing else "")
+            summary=pick_str(payload, "summary", existing.summary if existing else ""),
+            category_tag=pick_str(
+                payload, "category_tag", existing.category_tag if existing else ""
             ),
             stack_tags=stack_tags,
-            art_theme=str(
-                payload.get("art_theme", existing.art_theme if existing else "")
+            art_theme=pick_str(
+                payload, "art_theme", existing.art_theme if existing else ""
             ),
-            cover_image=str(
-                payload.get("cover_image", existing.cover_image if existing else "")
+            cover_image=pick_str(
+                payload, "cover_image", existing.cover_image if existing else ""
             ),
             repo_links=repo_links,
-            demo_url=str(
-                payload.get("demo_url", existing.demo_url if existing else "")
+            demo_url=pick_str(
+                payload, "demo_url", existing.demo_url if existing else ""
             ),
-            detail_url=str(
-                payload.get("detail_url", existing.detail_url if existing else "")
+            detail_url=pick_str(
+                payload, "detail_url", existing.detail_url if existing else ""
             ),
-            featured=bool(
-                payload.get("featured", existing.featured if existing else False)
+            featured=pick_bool(
+                payload, "featured", existing.featured if existing else False
             ),
             sort_order=_resolve_sort_order(
                 payload, existing.sort_order if existing else None, items
             ),
-            visible=bool(payload.get("visible", existing.visible if existing else True)),
+            visible=pick_bool(
+                payload, "visible", existing.visible if existing else True
+            ),
         )
         return self.landing_repo.save_project(item)
 
     def _upsert_event(self, resolved_id: str, payload: dict[str, Any]) -> EventItem:
         items = self.landing_repo.list_events()
         existing = next((i for i in items if i.id == resolved_id), None)
-        title = str(payload.get("title", existing.title if existing else ""))
+        title = pick_str(payload, "title", existing.title if existing else "")
         slug = _resolve_item_slug(
             payload, title, existing.slug if existing else None
         )
@@ -271,21 +287,23 @@ class UpsertSectionItem:
             id=resolved_id,
             slug=slug,
             title=title,
-            location_year=str(
-                payload.get("location_year", existing.location_year if existing else "")
+            location_year=pick_str(
+                payload, "location_year", existing.location_year if existing else ""
             ),
-            badge=str(payload.get("badge", existing.badge if existing else "")),
-            summary=str(payload.get("summary", existing.summary if existing else "")),
-            image_url=str(
-                payload.get("image_url", existing.image_url if existing else "")
+            badge=pick_str(payload, "badge", existing.badge if existing else ""),
+            summary=pick_str(payload, "summary", existing.summary if existing else ""),
+            image_url=pick_str(
+                payload, "image_url", existing.image_url if existing else ""
             ),
-            detail_url=str(
-                payload.get("detail_url", existing.detail_url if existing else "")
+            detail_url=pick_str(
+                payload, "detail_url", existing.detail_url if existing else ""
             ),
             sort_order=_resolve_sort_order(
                 payload, existing.sort_order if existing else None, items
             ),
-            visible=bool(payload.get("visible", existing.visible if existing else True)),
+            visible=pick_bool(
+                payload, "visible", existing.visible if existing else True
+            ),
         )
         return self.landing_repo.save_event(item)
 
@@ -296,14 +314,16 @@ class UpsertSectionItem:
         existing = next((i for i in items if i.id == resolved_id), None)
         item = CredentialItem(
             id=resolved_id,
-            year=str(payload.get("year", existing.year if existing else "")),
-            title=str(payload.get("title", existing.title if existing else "")),
-            issuer=str(payload.get("issuer", existing.issuer if existing else "")),
-            url=str(payload.get("url", existing.url if existing else "")),
+            year=pick_str(payload, "year", existing.year if existing else ""),
+            title=pick_str(payload, "title", existing.title if existing else ""),
+            issuer=pick_str(payload, "issuer", existing.issuer if existing else ""),
+            url=pick_str(payload, "url", existing.url if existing else ""),
             sort_order=_resolve_sort_order(
                 payload, existing.sort_order if existing else None, items
             ),
-            visible=bool(payload.get("visible", existing.visible if existing else True)),
+            visible=pick_bool(
+                payload, "visible", existing.visible if existing else True
+            ),
         )
         return self.landing_repo.save_credential(item)
 

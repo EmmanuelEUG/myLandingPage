@@ -10,6 +10,8 @@ from domain.entities import BlogPost, ContentBlock, PostStatus
 from domain.errors import ConflictError, NotFoundError, ValidationDomainError
 from domain.value_objects import Slug
 
+from ._payload import pick_bool, pick_str, pick_str_list
+
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
@@ -127,7 +129,7 @@ class UpsertPost:
             else:
                 target_id = uuid4().hex
 
-        title = str(payload.get("title", existing.title if existing else ""))
+        title = pick_str(payload, "title", existing.title if existing else "")
         slug = self._resolve_slug(payload, title, existing)
 
         other = self.post_repo.get_by_slug(slug)
@@ -135,8 +137,7 @@ class UpsertPost:
             raise ConflictError(f"A post with slug '{slug}' already exists.")
 
         blocks = self._resolve_blocks(payload, existing)
-        tags_raw = payload.get("tags", existing.tags if existing else [])
-        tags = [str(tag) for tag in (tags_raw or [])]
+        tags = pick_str_list(payload, "tags", existing.tags if existing else [])
 
         now = _utc_now()
         initial_status = existing.status if existing else PostStatus.DRAFT
@@ -149,38 +150,38 @@ class UpsertPost:
 
         post = BlogPost(
             id=target_id,
-            tenant_id=str(
-                payload.get("tenant_id", existing.tenant_id if existing else "default")
+            tenant_id=pick_str(
+                payload, "tenant_id", existing.tenant_id if existing else "default"
             ),
             slug=slug,
             title=title,
-            excerpt=str(payload.get("excerpt", existing.excerpt if existing else "")),
-            content_markdown=str(
-                payload.get(
-                    "content_markdown",
-                    existing.content_markdown if existing else "",
-                )
+            excerpt=pick_str(payload, "excerpt", existing.excerpt if existing else ""),
+            content_markdown=pick_str(
+                payload,
+                "content_markdown",
+                existing.content_markdown if existing else "",
             ),
             blocks=blocks,
-            category=str(payload.get("category", existing.category if existing else "")),
+            category=pick_str(
+                payload, "category", existing.category if existing else ""
+            ),
             tags=tags,
             status=initial_status,
-            cover_image=str(
-                payload.get("cover_image", existing.cover_image if existing else "")
+            cover_image=pick_str(
+                payload, "cover_image", existing.cover_image if existing else ""
             ),
-            author=str(payload.get("author", existing.author if existing else "")),
+            author=pick_str(payload, "author", existing.author if existing else ""),
             reading_time_min=0,
-            show_toc=bool(
-                payload.get("show_toc", existing.show_toc if existing else True)
+            show_toc=pick_bool(
+                payload, "show_toc", existing.show_toc if existing else True
             ),
-            seo_title=str(
-                payload.get("seo_title", existing.seo_title if existing else "")
+            seo_title=pick_str(
+                payload, "seo_title", existing.seo_title if existing else ""
             ),
-            seo_description=str(
-                payload.get(
-                    "seo_description",
-                    existing.seo_description if existing else "",
-                )
+            seo_description=pick_str(
+                payload,
+                "seo_description",
+                existing.seo_description if existing else "",
             ),
             published_at=published_at,
             created_at=existing.created_at if existing else now,

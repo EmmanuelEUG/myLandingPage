@@ -510,6 +510,12 @@ def test_get_current_user_invalid_or_missing_subject_raises_unauthorized() -> No
     assert get_current.execute(valid_tok).id == "u-active"
 
     with pytest.raises(UnauthorizedError):
+        get_current.execute("")
+
+    with pytest.raises(UnauthorizedError):
+        get_current.execute("   ")
+
+    with pytest.raises(UnauthorizedError):
         get_current.execute("nonexistent-token")
 
     tokens.tokens["missing-sub"] = {"role": "editor"}
@@ -554,13 +560,23 @@ def test_upsert_post_creates_with_generated_slug_and_rejects_duplicate_slug() ->
         )
 
     updated = upsert.execute(
-        {"title": "Título Actualizado", "category": "Backend"},
+        {
+            "title": "Título Actualizado",
+            "category": "Backend",
+            "excerpt": None,
+            "blocks": [{"type": "paragraph", "text": " ".join(["palabra"] * 450)}],
+        },
         post_id=created.id,
     )
     assert updated.id == created.id
     assert updated.slug == "como-disenamos-naskob-2026"
     assert updated.title == "Título Actualizado"
     assert updated.category == "Backend"
+    assert updated.excerpt == "Resumen técnico"
+    assert updated.reading_time_min == 3
+
+    with pytest.raises(NotFoundError):
+        upsert.execute({"title": "Missing"}, post_id="does-not-exist")
 
 
 def test_post_editorial_lifecycle_draft_review_published_archived() -> None:
@@ -670,6 +686,22 @@ def test_landing_crud_reorder_and_get_public_portfolio() -> None:
     with pytest.raises(ValidationDomainError):
         upsert_item.execute("unknown_section", {"title": "Nope"})
 
+    with pytest.raises(ConflictError):
+        upsert_item.execute("projects", {"title": "Duplicate", "slug": p1.slug})
+
+    with pytest.raises(ConflictError):
+        upsert_item.execute("events", {"title": "Duplicate", "slug": e1.slug})
+
+    for bad_order in (True, "not-an-int", 1.5):
+        with pytest.raises(ValidationDomainError):
+            upsert_item.execute("skills", {"name": "Go", "sort_order": bad_order})
+
+    profile = UpdateProfile(landing_repo).execute(
+        {"hero_title": None, "hero_accent": "Actualizado."}
+    )
+    assert profile.hero_title == "Construyo"
+    assert profile.hero_accent == "Actualizado."
+
 
 def test_sync_static_snapshots_exports_portfolio_and_posts() -> None:
     landing_repo = FakeLandingRepository()
@@ -771,6 +803,20 @@ def test_collect_telemetry_hashes_visitor_and_rejects_invalid_type() -> None:
             visitor_raw="ip",
         )
 
+    for bad_dwell in (True, False, "42", 12.5):
+        with pytest.raises(ValidationDomainError):
+            collect.execute(
+                {
+                    "page_path": "/blog/naskob",
+                    "content_type": "blog",
+                    "content_slug": "naskob",
+                    "session_id": "sess-3",
+                    "event_type": "dwell",
+                    "dwell_time_sec": bad_dwell,
+                },
+                visitor_raw="ip",
+            )
+
 
 def test_get_metrics_dashboard_and_export_csv_with_scope_and_period() -> None:
     telemetry_repo = FakeTelemetryRepository()
@@ -807,3 +853,54 @@ def test_get_metrics_dashboard_and_export_csv_with_scope_and_period() -> None:
     assert len(rows) == 1
     assert rows[0]["content_slug"] == "naskob-2026"
     assert rows[0]["views"] == "120"
+
+
+def test_export_metrics_csv_neutralizes_formula_injection_preserving_numbers() -> None:
+    telemetry_repo = FakeTelemetryRepository()
+    telemetry_repo.csv_rows = [
+        {
+            "content_type": "blog",
+            "content_slug": "=CMD|'/C calc'!A0",
+            "title": "+SUM(A1:A2)",
+            "views": 120,
+            "unique_visitors": 85,
+            "avg_dwell_sec": 0.35,
+            "bounce_rate": 0.22,
+        },
+        {
+            "content_type": "project",
+            "content_slug": "@SUM(1+1)",
+            "title": "-1+1",
+            "views": 10,
+            "unique_visitors": 9,
+            "avg_dwell_sec": 42.0,
+            "bounce_rate": 0.1,
+        },
+        {
+            "content_type": "event",
+            "content_slug": "  =HYPERLINK(\"http://evil\")",
+            "title": "\t=1+1",
+            "views": 5,
+            "unique_visitors": 4,
+            "avg_dwell_sec": 12.5,
+            "bounce_rate": 0.0,
+        },
+    ]
+
+    csv_text = ExportMetricsCsv(telemetry_repo).execute(period="30d", scope="all")
+    rows = list(csv.DictReader(io.StringIO(csv_text)))
+    assert len(rows) == 3
+
+    assert rows[0]["content_slug"] == "'=CMD|'/C calc'!A0"
+    assert rows[0]["title"] == "'+SUM(A1:A2)"
+    assert rows[0]["views"] == "120"
+    assert rows[0]["avg_dwell_sec"] == "0.35"
+
+    assert rows[1]["content_slug"] == "'@SUM(1+1)"
+    assert rows[1]["title"] == "'-1+1"
+
+    assert rows[2]["content_slug"] == "'  =HYPERLINK(\"http://evil\")"
+    assert rows[2]["title"] == "'\t=1+1"
+
+    # Numeric fields must not be formula-prefixed or wrapped with leading apostrophe
+    assert ",120,85,0.35,0.22" in csv_text

@@ -11,6 +11,8 @@ from domain.entities import MetricsDashboard, TelemetryEvent
 from domain.errors import ValidationDomainError
 from domain.value_objects import MetricsPeriod
 
+from ._payload import pick_bool, pick_str
+
 VALID_METRICS_SCOPES = (None, "", "all", "blog", "project", "event", "landing")
 CSV_EXPORT_HEADERS = [
     "content_type",
@@ -21,6 +23,20 @@ CSV_EXPORT_HEADERS = [
     "avg_dwell_sec",
     "bounce_rate",
 ]
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+_LSTRIP_FORMULA_PREFIXES = ("=", "+", "-", "@")
+
+
+def _sanitize_csv_cell(
+    value: str | int | float | None,
+) -> str | int | float | None:
+    """Neutralize spreadsheet formula injection in string cells without altering numbers."""
+    if isinstance(value, str) and (
+        value.startswith(_FORMULA_PREFIXES)
+        or value.lstrip().startswith(_LSTRIP_FORMULA_PREFIXES)
+    ):
+        return f"'{value}"
+    return value
 
 
 def _parse_period_and_scope(
@@ -52,20 +68,20 @@ class CollectTelemetry:
         if isinstance(raw_dwell, bool) or not isinstance(raw_dwell, int):
             raise ValidationDomainError("dwell_time_sec must be a non-negative integer.")
 
-        raw_identifier = visitor_raw or str(payload.get("visitor_id", ""))
+        raw_identifier = visitor_raw or pick_str(payload, "visitor_id", "")
         visitor_hash = self.telemetry_hasher.hash_visitor(raw_identifier)
 
         event = TelemetryEvent(
             id=uuid4().hex,
-            page_path=str(payload.get("page_path", "")),
-            content_type=str(payload.get("content_type", "")),
-            content_slug=str(payload.get("content_slug", "")),
+            page_path=pick_str(payload, "page_path", ""),
+            content_type=pick_str(payload, "content_type", ""),
+            content_slug=pick_str(payload, "content_slug", ""),
             visitor_hash=visitor_hash,
-            session_id=str(payload.get("session_id", "")),
-            event_type=str(payload.get("event_type", "pageview")),
+            session_id=pick_str(payload, "session_id", ""),
+            event_type=pick_str(payload, "event_type", "pageview"),
             dwell_time_sec=raw_dwell,
-            is_bounce=bool(payload.get("is_bounce", True)),
-            referrer=str(payload.get("referrer", "")),
+            is_bounce=pick_bool(payload, "is_bounce", True),
+            referrer=pick_str(payload, "referrer", ""),
         )
         self.telemetry_repo.record(event)
         return event
@@ -100,5 +116,8 @@ class ExportMetricsCsv:
         )
         writer.writeheader()
         for row in rows:
-            writer.writerow(row)
+            sanitized_row = {
+                key: _sanitize_csv_cell(val) for key, val in row.items()
+            }
+            writer.writerow(sanitized_row)
         return buffer.getvalue()
