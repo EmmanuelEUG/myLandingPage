@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -62,6 +63,22 @@ class CmsSettings(BaseSettings):
         if bundled_fallback.exists():
             return bundled_fallback
         return cms_relative
+
+    def resolve_database_url(self) -> str:
+        """Return configured DB URL, falling back to /tmp/cms.db on read-only Vercel filesystems."""
+        if os.environ.get("VERCEL") and self.database_url == "sqlite:///./cms.db":
+            return "sqlite:////tmp/cms.db"
+        return self.database_url
+
+    def resolve_media_backend(self) -> str:
+        """Resolve media storage backend, auto-selecting vercel_blob when BLOB_READ_WRITE_TOKEN exists on Vercel."""
+        if (
+            self.media_backend == "local"
+            and os.environ.get("VERCEL")
+            and os.environ.get("BLOB_READ_WRITE_TOKEN")
+        ):
+            return "vercel_blob"
+        return self.media_backend
 
     def resolve_media_root(self) -> Path:
         """Resolve the local media upload directory reliably regardless of cwd."""

@@ -15,16 +15,7 @@ export function resolveApiBase(
     locationObj = typeof window !== 'undefined' ? window.location : null,
     documentObj = typeof document !== 'undefined' ? document : null
 ) {
-    const metaEl = documentObj && typeof documentObj.querySelector === 'function'
-        ? documentObj.querySelector('meta[name="cms-api-base"]')
-        : null;
-    const metaContent = metaEl && typeof metaEl.getAttribute === 'function'
-        ? stripTrailingSlashes(metaEl.getAttribute('content'))
-        : '';
-    if (metaContent) {
-        return metaContent;
-    }
-
+    const hostname = locationObj && locationObj.hostname ? String(locationObj.hostname).toLowerCase() : '';
     const winObj = (documentObj && documentObj.defaultView)
         || (typeof window !== 'undefined' ? window : null);
     const globalConfigBase = winObj && winObj.__CMS_CONFIG__ && winObj.__CMS_CONFIG__.apiBase
@@ -34,9 +25,18 @@ export function resolveApiBase(
         return globalConfigBase;
     }
 
-    const hostname = locationObj && locationObj.hostname ? String(locationObj.hostname).toLowerCase() : '';
     if (LOCAL_HOSTNAMES.has(hostname)) {
         return 'http://localhost:8080';
+    }
+
+    const metaEl = documentObj && typeof documentObj.querySelector === 'function'
+        ? documentObj.querySelector('meta[name="cms-api-base"]')
+        : null;
+    const metaContent = metaEl && typeof metaEl.getAttribute === 'function'
+        ? stripTrailingSlashes(metaEl.getAttribute('content'))
+        : '';
+    if (metaContent) {
+        return metaContent;
     }
 
     return '';

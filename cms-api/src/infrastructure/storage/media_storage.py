@@ -237,3 +237,50 @@ class SupabaseStorageAdapter:
             raise MediaRejectedError(
                 f"Supabase storage delete failed ({response.status_code}): {response.text}"
             )
+
+
+class VercelBlobStorageAdapter:
+    """Vercel Blob media storage adapter using vercel.blob.sync."""
+
+    def __init__(self, put_fn: Any = None, delete_fn: Any = None) -> None:
+        self._put_fn = put_fn
+        self._delete_fn = delete_fn
+
+    def _get_ops(self) -> tuple[Any, Any]:
+        if self._put_fn is not None and self._delete_fn is not None:
+            return self._put_fn, self._delete_fn
+        try:
+            from vercel.blob.sync import delete_blob, put_blob  # type: ignore[import-not-found]
+        except ImportError as exc:
+            raise RuntimeError(
+                "vercel-blob is required when CMS_MEDIA_BACKEND='vercel_blob'."
+            ) from exc
+        return self._put_fn or put_blob, self._delete_fn or delete_blob
+
+    def store(self, filename: str, content: bytes, mime_type: str) -> StoredMediaResult:
+        stored_filename, storage_key, normalized_mime = _prepare_media_upload(
+            filename, content, mime_type
+        )
+        put_fn, _ = self._get_ops()
+        result = put_fn(
+            storage_key,
+            content,
+            access="public",
+            content_type=normalized_mime,
+            add_random_suffix=False,
+        )
+        public_url = getattr(result, "url", None) or str(result)
+        stored_ref = getattr(result, "url", None) or storage_key
+        return StoredMediaResult(
+            filename=stored_filename,
+            storage_key=stored_ref,
+            public_url=public_url,
+        )
+
+    def delete(self, storage_key: str) -> None:
+        if not isinstance(storage_key, str) or not storage_key.strip():
+            raise ValidationDomainError("Storage key must be a non-empty string.")
+        if not storage_key.startswith("https://"):
+            _validate_storage_key(storage_key)
+        _, delete_fn = self._get_ops()
+        delete_fn(storage_key)

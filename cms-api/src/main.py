@@ -31,6 +31,7 @@ from infrastructure.storage.media_storage import (
     LocalMediaStorageAdapter,
     S3MediaStorageAdapter,
     SupabaseStorageAdapter,
+    VercelBlobStorageAdapter,
 )
 
 _INIT_LOCK = threading.Lock()
@@ -47,7 +48,7 @@ def _ensure_initialized(app: FastAPI):
 
         settings: CmsSettings = getattr(app.state, "settings", None) or CmsSettings()
         engine, session_factory = build_engine_and_session(
-            settings.database_url,
+            settings.resolve_database_url(),
             serverless=settings.serverless,
         )
         init_db(engine)
@@ -61,18 +62,21 @@ def _ensure_initialized(app: FastAPI):
         telemetry_hasher = SaltedSha256TelemetryHasher(settings.telemetry_salt)
 
         media_root: Path | None = None
-        if settings.media_backend == "s3":
+        media_backend = settings.resolve_media_backend()
+        if media_backend == "s3":
             media_storage = S3MediaStorageAdapter(
                 settings.s3_bucket,
                 settings.s3_region,
                 settings.s3_public_base_url,
             )
-        elif settings.media_backend == "supabase":
+        elif media_backend == "supabase":
             media_storage = SupabaseStorageAdapter(
                 settings.supabase_url,
                 settings.supabase_service_key,
                 settings.supabase_bucket,
             )
+        elif media_backend == "vercel_blob":
+            media_storage = VercelBlobStorageAdapter()
         else:
             if os.environ.get("VERCEL") and settings.media_root == "./uploads":
                 media_root = Path("/tmp/cms-media")
@@ -98,7 +102,7 @@ def _ensure_initialized(app: FastAPI):
         landing_repo = SqlAlchemyLandingRepository(session_factory)
         bootstrap_seed(settings, user_repo, post_repo, landing_repo, password_hasher)
 
-        if settings.media_backend == "local" and media_root is not None:
+        if media_backend == "local" and media_root is not None:
             media_root.mkdir(parents=True, exist_ok=True)
             mounted = {r.name for r in app.routes if hasattr(r, "name")}
             if "media" not in mounted:

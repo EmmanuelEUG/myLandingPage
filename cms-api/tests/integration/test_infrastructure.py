@@ -644,3 +644,26 @@ def test_supabase_storage_adapter_and_postgres_url_normalization() -> None:
     adapter.delete(result.storage_key)
     assert len(client.deletes) == 1
     assert client.deletes[0][0].endswith(f"/storage/v1/object/cms-media/{result.storage_key}")
+
+
+def test_vercel_blob_storage_adapter_with_stub_ops() -> None:
+    from types import SimpleNamespace
+    from infrastructure.storage.media_storage import VercelBlobStorageAdapter
+
+    calls: list[tuple[str, object]] = []
+
+    def stub_put(pathname: str, body: bytes, **kwargs: Any) -> SimpleNamespace:
+        calls.append(("put", pathname))
+        return SimpleNamespace(url=f"https://public.blob.vercel-storage.com/{pathname}")
+
+    def stub_delete(target: str) -> None:
+        calls.append(("delete", target))
+
+    adapter = VercelBlobStorageAdapter(put_fn=stub_put, delete_fn=stub_delete)
+    assert isinstance(adapter, MediaStoragePort)
+
+    result = adapter.store("hero.png", VALID_PNG_BYTES, "image/png")
+    assert result.public_url.startswith("https://public.blob.vercel-storage.com/")
+    adapter.delete(result.storage_key)
+    assert calls[0][0] == "put"
+    assert calls[1][0] == "delete"

@@ -19,11 +19,12 @@ from entrypoints.http.dependencies import (
 from entrypoints.http.schemas import TelemetryCollectRequest, serialize_post
 
 public_router = APIRouter(prefix="/api/v1")
+NO_STORE_HEADERS = {"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"}
 
 
 @public_router.get("/health")
-async def health() -> dict:
-    return {"status": "ok", "version": "1.0.0"}
+async def health() -> JSONResponse:
+    return JSONResponse(content={"status": "ok", "version": "1.0.0"}, headers=NO_STORE_HEADERS)
 
 
 @public_router.get("/portfolio")
@@ -32,7 +33,7 @@ async def get_portfolio(
     post_repo=Depends(get_post_repo),
 ) -> JSONResponse:
     result = GetPublicPortfolio(landing_repo=landing_repo, post_repo=post_repo).execute()
-    return JSONResponse(content=result)
+    return JSONResponse(content=result, headers=NO_STORE_HEADERS)
 
 
 @public_router.get("/posts")
@@ -65,7 +66,7 @@ async def list_posts(
         posts = filtered[offset : offset + limit]
     else:
         posts = ListPublicPosts(post_repo=post_repo).execute(limit=limit, offset=offset)
-    return JSONResponse(content=[serialize_post(p) for p in posts])
+    return JSONResponse(content=[serialize_post(p) for p in posts], headers=NO_STORE_HEADERS)
 
 
 @public_router.get("/posts/{slug}")
@@ -74,7 +75,7 @@ async def get_post(
     post_repo=Depends(get_post_repo),
 ) -> JSONResponse:
     post = GetPublicPost(post_repo=post_repo).execute(slug)
-    return JSONResponse(content=serialize_post(post))
+    return JSONResponse(content=serialize_post(post), headers=NO_STORE_HEADERS)
 
 
 @public_router.get("/projects/{slug}")
@@ -83,7 +84,7 @@ async def get_project(
     landing_repo=Depends(get_landing_repo),
 ) -> JSONResponse:
     project = GetProjectBySlug(landing_repo=landing_repo).execute(slug)
-    return JSONResponse(content=asdict(project))
+    return JSONResponse(content=asdict(project), headers=NO_STORE_HEADERS)
 
 
 @public_router.get("/events/{slug}")
@@ -92,7 +93,7 @@ async def get_event(
     landing_repo=Depends(get_landing_repo),
 ) -> JSONResponse:
     event = GetEventBySlug(landing_repo=landing_repo).execute(slug)
-    return JSONResponse(content=asdict(event))
+    return JSONResponse(content=asdict(event), headers=NO_STORE_HEADERS)
 
 
 @public_router.post("/telemetry/collect", status_code=status.HTTP_202_ACCEPTED)
