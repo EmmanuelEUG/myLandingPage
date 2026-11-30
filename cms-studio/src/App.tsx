@@ -4,6 +4,7 @@ import { HttpCmsGateway } from './infrastructure/httpCmsClient.ts';
 import { BrowserSessionAdapter } from './infrastructure/sessionStorage.ts';
 import { StudioShell, type StudioTab } from './presentation/components/StudioShell.tsx';
 import { LoginView } from './presentation/views/LoginView.tsx';
+import { MetricsView } from './presentation/views/MetricsView.tsx';
 
 const API_BASE =
   import.meta.env.VITE_CMS_API_BASE || 'http://localhost:8080';
@@ -108,14 +109,7 @@ export function App() {
           portfolioUrl={PORTFOLIO_URL}
           onLogout={handleLogout}
         >
-          {activeTab === 'metrics' && (
-            <div className="glass-card">
-              <div className="mono-label">Módulo Métricas listo</div>
-              <p className="muted" style={{ marginBottom: 0 }}>
-                Conecta aquí el dashboard de analítica (Task 10).
-              </p>
-            </div>
-          )}
+          {activeTab === 'metrics' && <MetricsView gateway={gateway} />}
           {activeTab === 'posts' && (
             <div className="glass-card">
               <div className="mono-label">Editor de Blog listo</div>
