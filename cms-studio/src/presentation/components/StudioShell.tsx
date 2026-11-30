@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import type { User } from '../../domain/models.ts';
 
 export type StudioTab = 'metrics' | 'posts' | 'landing';
@@ -9,6 +9,7 @@ export interface StudioShellProps {
   user: User;
   apiOnline: boolean | null;
   portfolioUrl: string;
+  onChangePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   onLogout: () => void;
   children: ReactNode;
 }
@@ -25,6 +26,7 @@ export function StudioShell({
   user,
   apiOnline,
   portfolioUrl,
+  onChangePassword,
   onLogout,
   children,
 }: StudioShellProps) {
@@ -32,6 +34,51 @@ export function StudioShell({
   const dotClass = apiOnline === true ? 'ok' : apiOnline === false ? 'error' : 'warn';
   const healthLabel =
     apiOnline === true ? 'API online' : apiOnline === false ? 'API desconectada' : 'Verificando API';
+
+  const [pwdOpen, setPwdOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [pwdSaving, setPwdSaving] = useState(false);
+  const [pwdError, setPwdError] = useState<string | null>(null);
+  const [pwdOk, setPwdOk] = useState<string | null>(null);
+
+  function openPasswordModal() {
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmPassword('');
+    setPwdError(null);
+    setPwdOk(null);
+    setPwdOpen(true);
+  }
+
+  async function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPwdError(null);
+    setPwdOk(null);
+
+    if (newPassword.length < 8) {
+      setPwdError('La nueva contraseña debe tener al menos 8 caracteres.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwdError('Las nuevas contraseñas no coinciden.');
+      return;
+    }
+
+    setPwdSaving(true);
+    try {
+      await onChangePassword(currentPassword, newPassword);
+      setPwdOk('Contraseña actualizada correctamente.');
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (err) {
+      setPwdError(err instanceof Error ? err.message : 'No fue posible cambiar la contraseña.');
+    } finally {
+      setPwdSaving(false);
+    }
+  }
 
   return (
     <div className="studio-shell">
@@ -76,14 +123,13 @@ export function StudioShell({
             </div>
           </div>
 
-          <a
-            href={portfolioUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="btn"
-          >
+          <a href={portfolioUrl} target="_blank" rel="noreferrer" className="btn">
             Ver portafolio ↗
           </a>
+
+          <button type="button" className="btn" onClick={openPasswordModal}>
+            Cambiar contraseña
+          </button>
 
           <button type="button" className="btn btn-danger" onClick={onLogout}>
             Cerrar sesión
@@ -104,6 +150,90 @@ export function StudioShell({
 
         {children}
       </main>
+
+      {pwdOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pwd-modal-title"
+        >
+          <div className="modal-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.9rem' }}>
+              <div>
+                <div className="mono-label">SEGURIDAD</div>
+                <h2 id="pwd-modal-title" style={{ margin: '0.15rem 0 0', fontSize: '1.2rem' }}>
+                  Cambiar contraseña
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => setPwdOpen(false)}
+                aria-label="Cerrar"
+              >
+                ×
+              </button>
+            </div>
+
+            {pwdError && <div className="alert alert-error">{pwdError}</div>}
+            {pwdOk && <div className="alert alert-ok">{pwdOk}</div>}
+
+            <form onSubmit={(e) => void handlePasswordSubmit(e)}>
+              <div className="field">
+                <label htmlFor="pwd-current">Contraseña actual</label>
+                <input
+                  id="pwd-current"
+                  type="password"
+                  className="input"
+                  autoComplete="current-password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  disabled={pwdSaving}
+                  required
+                />
+              </div>
+
+              <div className="field">
+                <label htmlFor="pwd-new">Nueva contraseña (mín. 8 caracteres)</label>
+                <input
+                  id="pwd-new"
+                  type="password"
+                  className="input"
+                  autoComplete="new-password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  disabled={pwdSaving}
+                  required
+                />
+              </div>
+
+              <div className="field">
+                <label htmlFor="pwd-confirm">Confirmar nueva contraseña</label>
+                <input
+                  id="pwd-confirm"
+                  type="password"
+                  className="input"
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  disabled={pwdSaving}
+                  required
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '1rem' }}>
+                <button type="button" className="btn" onClick={() => setPwdOpen(false)}>
+                  Cerrar
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={pwdSaving}>
+                  {pwdSaving ? 'Actualizando...' : 'Guardar contraseña'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

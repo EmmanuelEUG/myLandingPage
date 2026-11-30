@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from .auth import GetCurrentUser, LoginUser, RegisterUser
+from .auth import ChangePassword, GetCurrentUser, LoginUser, RegisterUser
 from .landing import (
     DeleteSectionItem,
     GetEventBySlug,

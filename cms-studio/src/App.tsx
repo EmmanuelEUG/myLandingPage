@@ -98,7 +98,6 @@ export function App() {
         </div>
       ) : !user ? (
         <LoginView
-          apiBase={gateway.apiBase}
           initialNotice={sessionNotice}
           onLogin={handleLogin}
         />
@@ -109,6 +108,7 @@ export function App() {
           user={user}
           apiOnline={apiOnline}
           portfolioUrl={PORTFOLIO_URL}
+          onChangePassword={(currentPwd, newPwd) => gateway.changePassword(currentPwd, newPwd)}
           onLogout={handleLogout}
         >
           {activeTab === 'metrics' && <MetricsView gateway={gateway} />}

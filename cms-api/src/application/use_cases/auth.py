@@ -107,3 +107,40 @@ class GetCurrentUser:
             raise UnauthorizedError("Authenticated user not found or inactive.")
 
         return user
+
+
+@dataclass(slots=True)
+class ChangePassword:
+    """Update an authenticated user's password after verifying their current password."""
+
+    user_repo: UserRepositoryPort
+    password_hasher: PasswordHasherPort
+
+    def execute(self, user: User, current_password: str, new_password: str) -> User:
+        if not current_password or not self.password_hasher.verify_password(
+            current_password, user.password_hash
+        ):
+            raise UnauthorizedError("La contraseña actual es incorrecta.")
+
+        if not isinstance(new_password, str) or len(new_password) < 8:
+            raise ValidationDomainError(
+                "La nueva contraseña debe tener al menos 8 caracteres."
+            )
+
+        if new_password == current_password:
+            raise ValidationDomainError(
+                "La nueva contraseña debe ser distinta a la actual."
+            )
+
+        updated = User(
+            id=user.id,
+            email=user.email,
+            username=user.username,
+            display_name=user.display_name,
+            password_hash=self.password_hasher.hash_password(new_password),
+            role=user.role,
+            tenant_id=user.tenant_id,
+            is_active=user.is_active,
+            created_at=user.created_at,
+        )
+        return self.user_repo.save(updated)

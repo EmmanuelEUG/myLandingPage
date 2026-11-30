@@ -485,3 +485,35 @@ def test_public_posts_filters_cors_and_partial_put_and_oversized_upload(tmp_path
         )
         assert over_resp.status_code == 413
         assert "problem" in over_resp.headers.get("content-type", "")
+
+
+def test_auth_change_password_flow(tmp_path: Path) -> None:
+    client = _make_client(tmp_path)
+    with client:
+        token = _login(client)
+        hdrs = _auth_headers(token)
+
+        bad_resp = client.patch(
+            "/api/v1/auth/password",
+            json={"current_password": "wrongpassword", "new_password": "NewPassword99!"},
+            headers=hdrs,
+        )
+        assert bad_resp.status_code == 401
+
+        ok_resp = client.patch(
+            "/api/v1/auth/password",
+            json={"current_password": "adminpassword123", "new_password": "NewPassword99!"},
+            headers=hdrs,
+        )
+        assert ok_resp.status_code == 200
+        assert ok_resp.json()["status"] == "password_updated"
+
+        # Old password rejected, new password accepted
+        old_login = client.post(
+            "/api/v1/auth/login",
+            json={"email": "admin@test.com", "password": "adminpassword123"},
+        )
+        assert old_login.status_code == 401
+
+        new_token = _login(client, "admin@test.com", "NewPassword99!")
+        assert new_token

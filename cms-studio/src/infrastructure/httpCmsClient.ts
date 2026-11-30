@@ -130,6 +130,21 @@ export class HttpCmsGateway implements CmsGatewayPort {
     return this.requestJson<User>('/api/v1/auth/me', { method: 'GET' }, true, true);
   }
 
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    await this.requestJson<{ status: string }>(
+      '/api/v1/auth/password',
+      {
+        method: 'PATCH',
+        body: JSON.stringify({
+          current_password: currentPassword,
+          new_password: newPassword,
+        }),
+      },
+      true,
+      false
+    );
+  }
+
   async getMetrics(period: MetricsPeriod, scope: MetricsScope): Promise<MetricsDashboard> {
     const query = new URLSearchParams({ period, scope });
     return this.requestJson<MetricsDashboard>(`/api/v1/admin/metrics?${query.toString()}`);

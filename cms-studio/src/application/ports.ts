@@ -25,6 +25,7 @@ export interface CmsGatewayPort {
   checkHealth(): Promise<HealthResponse>;
   login(email: string, password: string): Promise<AuthTokenResponse>;
   getMe(): Promise<User>;
+  changePassword(currentPassword: string, newPassword: string): Promise<void>;
 
   getMetrics(period: MetricsPeriod, scope: MetricsScope): Promise<MetricsDashboard>;
   exportMetricsCsv(period: MetricsPeriod, scope: MetricsScope): Promise<string>;

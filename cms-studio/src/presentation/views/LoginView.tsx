@@ -1,12 +1,11 @@
 import { useState, type FormEvent } from 'react';
 
 export interface LoginViewProps {
-  apiBase: string;
   initialNotice?: string | null;
   onLogin: (email: string, password: string) => Promise<void>;
 }
 
-export function LoginView({ apiBase, initialNotice, onLogin }: LoginViewProps) {
+export function LoginView({ initialNotice, onLogin }: LoginViewProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -37,7 +36,7 @@ export function LoginView({ apiBase, initialNotice, onLogin }: LoginViewProps) {
         <div className="orbital-brand">
           <div className="orbital-mark" aria-hidden="true" />
           <div>
-            <div className="mono-label">EMMANUEL URBINA · AWS SAAS CMS</div>
+            <div className="mono-label">EMMANUEL URBINA · STUDIO</div>
             <h1 style={{ margin: '0.15rem 0 0', fontSize: '1.45rem' }}>Emmanuel Studio</h1>
           </div>
         </div>
@@ -60,7 +59,7 @@ export function LoginView({ apiBase, initialNotice, onLogin }: LoginViewProps) {
               type="email"
               className="input"
               autoComplete="email"
-              placeholder="admin@example.com"
+              placeholder="tu@correo.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={submitting}
@@ -92,10 +91,6 @@ export function LoginView({ apiBase, initialNotice, onLogin }: LoginViewProps) {
             {submitting ? 'Autenticando...' : 'Entrar al Studio'}
           </button>
         </form>
-
-        <div className="muted" style={{ marginTop: '1.25rem', fontSize: '0.76rem', fontFamily: 'var(--font-mono)' }}>
-          Endpoint activo: {apiBase}
-        </div>
       </div>
     </div>
   );

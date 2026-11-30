@@ -6,7 +6,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
 
-from application.use_cases.auth import LoginUser, RegisterUser
+from application.use_cases.auth import ChangePassword, LoginUser, RegisterUser
 from entrypoints.http.dependencies import (
     get_password_hasher,
     get_settings,
@@ -14,7 +14,13 @@ from entrypoints.http.dependencies import (
     get_user_repo,
     require_admin,
 )
-from entrypoints.http.schemas import LoginRequest, RegisterRequest, serialize_user, token_response
+from entrypoints.http.schemas import (
+    ChangePasswordRequest,
+    LoginRequest,
+    RegisterRequest,
+    serialize_user,
+    token_response,
+)
 
 auth_router = APIRouter(prefix="/api/v1/auth")
 
@@ -61,3 +67,16 @@ async def me(
     current_user=Depends(require_admin),
 ) -> JSONResponse:
     return JSONResponse(content=serialize_user(current_user))
+
+
+@auth_router.patch("/password")
+async def change_password(
+    body: ChangePasswordRequest,
+    current_user=Depends(require_admin),
+    user_repo=Depends(get_user_repo),
+    password_hasher=Depends(get_password_hasher),
+) -> JSONResponse:
+    ChangePassword(user_repo=user_repo, password_hasher=password_hasher).execute(
+        current_user, body.current_password, body.new_password
+    )
+    return JSONResponse(content={"status": "password_updated"})

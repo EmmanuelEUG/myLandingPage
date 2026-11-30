@@ -904,3 +904,39 @@ def test_export_metrics_csv_neutralizes_formula_injection_preserving_numbers() -
 
     # Numeric fields must not be formula-prefixed or wrapped with leading apostrophe
     assert ",120,85,0.35,0.22" in csv_text
+
+
+def test_change_password_validates_current_password_and_updates_hash() -> None:
+    from application.use_cases.auth import ChangePassword
+
+    user_repo = FakeUserRepository()
+    hasher = FakePasswordHasher()
+    tokens = FakeTokenService()
+    saved = user_repo.save(
+        User(
+            id="u1",
+            email="admin@example.com",
+            username="admin",
+            password_hash=hasher.hash_password("oldpassword123"),
+            role=UserRole.ADMIN,
+        )
+    )
+
+    uc = ChangePassword(user_repo=user_repo, password_hasher=hasher)
+
+    with pytest.raises(UnauthorizedError):
+        uc.execute(saved, "wrongpass", "newpassword123")
+
+    with pytest.raises(ValidationDomainError):
+        uc.execute(saved, "oldpassword123", "short")
+
+    with pytest.raises(ValidationDomainError):
+        uc.execute(saved, "oldpassword123", "oldpassword123")
+
+    uc.execute(saved, "oldpassword123", "newpassword123")
+
+    with pytest.raises(UnauthorizedError):
+        LoginUser(user_repo, hasher, tokens).execute("admin@example.com", "oldpassword123")
+
+    auth = LoginUser(user_repo, hasher, tokens).execute("admin@example.com", "newpassword123")
+    assert auth["user"].id == "u1"

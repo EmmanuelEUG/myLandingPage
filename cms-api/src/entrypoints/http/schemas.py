@@ -26,6 +26,11 @@ class RegisterRequest(BaseModel):
     display_name: str = ""
 
 
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
 class UpsertPostRequest(BaseModel):
     title: str
     slug: str = ""
