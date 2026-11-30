@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080711">
+    <meta name="description" content="Bitácora técnica de Emmanuel Urbina: artículos sobre arquitectura hexagonal, sistemas offline-first, FastAPI, Kotlin y proyectos de ingeniería.">
+    <title>Dev Blog | Emmanuel Urbina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="site-shell" id="top">
+        <canvas class="universe" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="cursor-glow" aria-hidden="true"></div>
+
+        <header class="topbar">
+            <a class="wordmark" href="../index.html" aria-label="Emmanuel, inicio">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <a href="../index.html#manifiesto">Enfoque</a>
+                <a href="../index.html#trabajo">Trabajo</a>
+                <a href="../index.html#trayectoria">Trayectoria</a>
+                <a class="is-active" aria-current="page" href="../blog/index.html">Blog</a>
+            </nav>
+            <div class="topbar-actions">
+                <a class="contact-link" href="mailto:emmanuel.urbina.guerrero@gmail.com">
+                    <span>Hablemos</span><span aria-hidden="true">↗</span>
+                </a>
+                <button class="topbar-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+            </div>
+        </header>
+
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+            <a href="../index.html#manifiesto">Enfoque</a>
+            <a href="../index.html#trabajo">Trabajo</a>
+            <a href="../index.html#trayectoria">Trayectoria</a>
+            <a class="is-active" aria-current="page" href="../blog/index.html">Blog</a>
+        </nav>
+
+        <main class="scene detail-shell" data-blog-view="index" data-entity-type="blog" data-entity-slug="index">
+            <a class="detail-back" href="../index.html">← Volver al inicio</a>
+
+            <header class="detail-hero">
+                <p class="eyebrow">DEV BLOG · ARQUITECTURA &amp; SISTEMAS</p>
+                <h1 class="detail-title">Bitácora <span>técnica.</span></h1>
+                <p class="detail-lede">Notas reales de ingeniería sobre arquitectura hexagonal, simulación científica con datos satelitales, APIs resilientes en FastAPI y aplicaciones offline-first con Kotlin.</p>
+            </header>
+
+            <section style="margin-top: 38px;" aria-label="Listado de artículos">
+                <div class="blog-controls">
+                    <div class="filter-pills" role="group" aria-label="Filtrar artículos por categoría">
+                        <button class="filter-pill is-active" type="button" data-category="all" aria-pressed="true">Todos</button>
+                    </div>
+                    <div class="blog-search-wrap">
+                        <label class="sr-only" for="blog-search-input">Buscar artículos</label>
+                        <input
+                            id="blog-search-input"
+                            class="blog-search-input"
+                            type="search"
+                            placeholder="Buscar por tema, tag o tecnología…"
+                            autocomplete="off"
+                        >
+                        <span class="blog-count" aria-live="polite">Cargando…</span>
+                    </div>
+                </div>
+
+                <div class="blog-grid" id="blog-grid">
+                    <a class="post-card" href="./post.html?slug=arquitectura-naskob-nasa-space-apps">
+                        <div>
+                            <div class="post-card-cover"><img src="../img/logo-naskob.png" alt="NasKob · Rotación Resiliente" loading="lazy"></div>
+                            <div class="post-card-meta"><span>Arquitectura</span><time datetime="2026-10-18T14:00:00Z">18 OCT 2026</time></div>
+                            <h3>Cómo diseñamos NasKob para NASA Space Apps 2026: datos satelitales, Monte Carlo y PWA offline-first</h3>
+                            <p>Arquitectura técnica detrás de NasKob · Rotación Resiliente: ingesta NASA POWER + GPM IMERG, regla agronómica RC5, simulación estocástica B=1000 y sincronización sin señal en campo.</p>
+                        </div>
+                        <div class="post-card-footer"><span class="post-card-reading">6 min de lectura</span><span class="post-card-arrow" aria-hidden="true">↗</span></div>
+                    </a>
+                    <a class="post-card" href="./post.html?slug=arquitectura-hexagonal-fastapi">
+                        <div>
+                            <div class="post-card-meta"><span>Backend</span><time datetime="2026-11-04T16:30:00Z">04 NOV 2026</time></div>
+                            <h3>Arquitectura Hexagonal en FastAPI: aislando el dominio de SQLAlchemy, AWS S3 y HTTP</h3>
+                            <p>Cómo estructurar puertos y adaptadores en Python para que las reglas de negocio tengan cero imports de frameworks y puedan probarse en milisegundos.</p>
+                        </div>
+                        <div class="post-card-footer"><span class="post-card-reading">5 min de lectura</span><span class="post-card-arrow" aria-hidden="true">↗</span></div>
+                    </a>
+                    <a class="post-card" href="./post.html?slug=kotlin-compose-offline-first">
+                        <div>
+                            <div class="post-card-cover"><img src="../img/logo-kotlin.svg" alt="Kotlin y Jetpack Compose" loading="lazy"></div>
+                            <div class="post-card-meta"><span>Android &amp; Kotlin</span><time datetime="2026-11-19T11:15:00Z">19 NOV 2026</time></div>
+                            <h3>Kotlin y Jetpack Compose en campo: diseño de estado reactivo y apps resilientes para Android</h3>
+                            <p>Lecciones construyendo GasTour y VarroaDoseCalc: StateFlow unidireccional, validación determinista y UX clara cuando la conectividad es intermitente.</p>
+                        </div>
+                        <div class="post-card-footer"><span class="post-card-reading">5 min de lectura</span><span class="post-card-arrow" aria-hidden="true">↗</span></div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <a class="wordmark" href="../index.html">
+                <span class="wordmark-mark">EU</span>
+                <span>EMMANUEL<span class="wordmark-dot">.</span></span>
+            </a>
+            <span>DISEÑADO CON CURIOSIDAD · © 2026</span>
+            <a href="#top">VOLVER ARRIBA ↑</a>
+        </footer>
+        <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+    <script src="../script.js" defer></script>
+    <script type="module" src="../js/blog-page.js"></script>
+    <script type="module" src="../js/telemetry.js"></script>
+</body>
+</html>
