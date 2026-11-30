@@ -32,6 +32,10 @@ class CmsSettings(BaseSettings):
     s3_bucket: str = ""
     s3_region: str = "us-east-1"
     s3_public_base_url: str = ""
+    supabase_url: str = ""
+    supabase_service_key: str = ""
+    supabase_bucket: str = "cms-media"
+    serverless: bool = False
     cors_origins: str = "http://127.0.0.1:5500,http://localhost:5173"
     telemetry_salt: str = "change-me-telemetry-salt"
     data_dir: str = "../data"
@@ -41,7 +45,7 @@ class CmsSettings(BaseSettings):
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
     def resolve_data_dir(self) -> Path:
-        """Resolve the static JSON snapshot directory across cwd or repo-root invocations."""
+        """Resolve the static JSON snapshot directory across cwd or standalone repo invocations."""
         raw = Path(self.data_dir)
         if raw.is_absolute():
             return raw
@@ -54,6 +58,9 @@ class CmsSettings(BaseSettings):
         repo_fallback = (_REPO_ROOT / "data").resolve()
         if repo_fallback.exists():
             return repo_fallback
+        bundled_fallback = (_CMS_API_ROOT / "seed_data").resolve()
+        if bundled_fallback.exists():
+            return bundled_fallback
         return cms_relative
 
     def resolve_media_root(self) -> Path:

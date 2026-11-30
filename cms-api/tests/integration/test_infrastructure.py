@@ -595,3 +595,52 @@ def test_filesystem_snapshot_exporter_writes_valid_json(tmp_path: Path) -> None:
     assert posts_path.name == "blog-posts.json"
     assert json.loads(portfolio_path.read_text(encoding="utf-8")) == portfolio_payload
     assert json.loads(posts_path.read_text(encoding="utf-8")) == posts_payload
+
+
+def test_supabase_storage_adapter_and_postgres_url_normalization() -> None:
+    from infrastructure.db.session import normalize_database_url
+    from infrastructure.storage.media_storage import SupabaseStorageAdapter
+
+    assert normalize_database_url("postgres://u:p@db.supabase.co:5432/postgres").startswith(
+        "postgresql+psycopg://"
+    )
+    assert normalize_database_url("postgresql://u:p@db.supabase.co:5432/postgres").startswith(
+        "postgresql+psycopg://"
+    )
+
+    class StubHttpResponse:
+        def __init__(self, status_code: int = 200, text: str = "") -> None:
+            self.status_code = status_code
+            self.text = text
+
+    class StubHttpClient:
+        def __init__(self) -> None:
+            self.posts: list[tuple[str, bytes, dict[str, str]]] = []
+            self.deletes: list[tuple[str, dict[str, str]]] = []
+
+        def post(self, url: str, *, content: bytes, headers: dict[str, str]) -> StubHttpResponse:
+            self.posts.append((url, content, headers))
+            return StubHttpResponse(200)
+
+        def delete(self, url: str, *, headers: dict[str, str]) -> StubHttpResponse:
+            self.deletes.append((url, headers))
+            return StubHttpResponse(200)
+
+    client = StubHttpClient()
+    adapter = SupabaseStorageAdapter(
+        supabase_url="https://xyz.supabase.co",
+        service_key="service-role-secret",
+        bucket="cms-media",
+        client=client,
+    )
+    assert isinstance(adapter, MediaStoragePort)
+
+    result = adapter.store("cover.png", VALID_PNG_BYTES, "image/png")
+    assert result.public_url == f"https://xyz.supabase.co/storage/v1/object/public/cms-media/{result.storage_key}"
+    assert len(client.posts) == 1
+    assert client.posts[0][0].endswith(f"/storage/v1/object/cms-media/{result.storage_key}")
+    assert client.posts[0][1] == VALID_PNG_BYTES
+
+    adapter.delete(result.storage_key)
+    assert len(client.deletes) == 1
+    assert client.deletes[0][0].endswith(f"/storage/v1/object/cms-media/{result.storage_key}")

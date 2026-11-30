@@ -1,0 +1,198 @@
+[
+  {
+    "id": "post-naskob-nasa",
+    "slug": "arquitectura-naskob-nasa-space-apps",
+    "title": "Cómo diseñamos NasKob para NASA Space Apps 2026: datos satelitales, Monte Carlo y PWA offline-first",
+    "excerpt": "Arquitectura técnica detrás de NasKob · Rotación Resiliente: ingesta NASA POWER + GPM IMERG, regla agronómica RC5, simulación estocástica B=1000 y sincronización sin señal en campo.",
+    "content_markdown": "## El problema en campo\n\nEn zonas rurales de Chiapas, tomar decisiones de rotación de cultivos bajo variabilidad climática extrema exige algo más que pronósticos genéricos de 5 días. Durante el **NASA Space Apps Challenge 2026**, diseñamos **NasKob · Rotación Resiliente** para convertir 25 años de observación satelital en planes agronómicos accionables incluso sin conectividad.\n\n## Arquitectura desacoplada en dos repositorios\n\nDividimos el sistema en un cliente PWA hexagonal (`naskob-frontend` en React 19 + TypeScript 5.7 + Vite 6) y un motor analítico asíncrono (`naskov-api` en FastAPI 0.163 + SQLAlchemy 2.1).\n\n- **Ingesta satelital 2001–2025:** Combinamos variables diarias `PRECTOTCORR`, `T2M_MIN` y `T2M_MAX` de NASA POWER con estimaciones de precipitación GPM IMERG.\n- **Regla agronómica RC5:** Filtramos secuencias de cultivo incompatibles para evitar agotamiento de nitrógeno y ciclos recurrentes de plagas.\n- **Simulación Monte Carlo (B=1000):** Evaluamos mil trayectorias climáticas perturbadas para cuantificar probabilidad de éxito y riesgo hídrico.\n\n```python\ndef evaluate_rotation_resilience(climate_series, candidates, n_sim=1000):\n    compatible = apply_rc5_rotation_rule(candidates)\n    deterministic = score_multicriteria(climate_series, compatible)\n    return run_monte_carlo_ensemble(climate_series, deterministic, b=n_sim)\n```\n\n## Resiliencia offline-first y explicabilidad\n\nEl productor puede delimitar su parcela con MapLibre/Leaflet y `@turf/turf` sin señal móvil; Workbox precarga la interfaz y sincroniza los análisis cuando recupera cobertura. Al recibir los resultados cuantitativos, Google Gemini Flash Lite traduce las distribuciones estadísticas a recomendaciones claras en español.\n\n> La tecnología satelital solo genera impacto local cuando sobrevive a la última milla sin internet.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "El problema en campo"
+      },
+      {
+        "type": "paragraph",
+        "text": "En zonas rurales de Chiapas, tomar decisiones de rotación de cultivos bajo variabilidad climática extrema exige algo más que pronósticos genéricos de 5 días. Durante el NASA Space Apps Challenge 2026, diseñamos NasKob · Rotación Resiliente para convertir 25 años de observación satelital en planes agronómicos accionables incluso sin conectividad."
+      },
+      {
+        "type": "callout",
+        "tone": "pink",
+        "title": "Mención Honorífica · Sede Chiapas 2026",
+        "text": "El jurado destacó la combinación de rigor científico en el modelado agroclimático, operación offline-first y explicabilidad para productores."
+      },
+      {
+        "type": "h2",
+        "text": "Arquitectura desacoplada en dos repositorios"
+      },
+      {
+        "type": "paragraph",
+        "text": "Dividimos el sistema en un cliente PWA hexagonal (naskob-frontend en React 19 + TypeScript 5.7 + Vite 6) y un motor analítico asíncrono (naskov-api en FastAPI 0.163 + SQLAlchemy 2.1)."
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Ingesta satelital 2001–2025: variables PRECTOTCORR, T2M_MIN y T2M_MAX de NASA POWER combinadas con GPM IMERG.",
+          "Regla agronómica RC5: filtrado de secuencias de cultivo incompatibles para proteger el suelo.",
+          "Simulación Monte Carlo (B=1000): cuantificación de intervalos de confianza y riesgo hídrico/térmico."
+        ]
+      },
+      {
+        "type": "code",
+        "language": "python",
+        "filename": "naskov-api/pipeline_resiliencia.py",
+        "code": "def evaluate_rotation_resilience(climate_series, candidates, n_sim=1000):\n    compatible = apply_rc5_rotation_rule(candidates)\n    deterministic = score_multicriteria(climate_series, compatible)\n    return run_monte_carlo_ensemble(climate_series, deterministic, b=n_sim)"
+      },
+      {
+        "type": "h2",
+        "text": "Resiliencia offline-first y explicabilidad"
+      },
+      {
+        "type": "paragraph",
+        "text": "El productor puede delimitar su parcela con MapLibre/Leaflet y @turf/turf sin señal móvil; Workbox precarga la interfaz y sincroniza cuando recupera cobertura. Google Gemini Flash Lite traduce las distribuciones estadísticas a recomendaciones comprensibles en español."
+      },
+      {
+        "type": "quote",
+        "text": "La tecnología satelital solo genera impacto local cuando sobrevive a la última milla sin internet.",
+        "author": "Equipo NasKob · Chiapas 2026"
+      }
+    ],
+    "category": "Arquitectura",
+    "tags": ["NASA Space Apps", "FastAPI", "PWA", "Monte Carlo"],
+    "status": "published",
+    "cover_image": "./img/logo-naskob.png",
+    "author": "Emmanuel Urbina Guerrero",
+    "reading_time_min": 6,
+    "show_toc": true,
+    "seo_title": "Cómo diseñamos NasKob para NASA Space Apps 2026 | Emmanuel Urbina",
+    "seo_description": "Arquitectura técnica de NasKob · Rotación Resiliente con NASA POWER, GPM IMERG, Monte Carlo B=1000, FastAPI y PWA offline-first.",
+    "published_at": "2026-10-18T14:00:00Z",
+    "created_at": "2026-10-17T10:00:00Z",
+    "updated_at": "2026-10-18T14:00:00Z"
+  },
+  {
+    "id": "post-hexagonal-fastapi",
+    "slug": "arquitectura-hexagonal-fastapi",
+    "title": "Arquitectura Hexagonal en FastAPI: aislando el dominio de SQLAlchemy, AWS S3 y HTTP",
+    "excerpt": "Cómo estructurar puertos y adaptadores en Python para que las reglas de negocio tengan cero imports de frameworks y puedan probarse en milisegundos.",
+    "content_markdown": "## Por qué aislar el dominio\n\nCuando un backend crece desde un prototipo local con SQLite hasta un servicio SaaS en AWS con PostgreSQL y S3, acoplar los modelos de negocio a Pydantic o SQLAlchemy convierte cualquier migración en una reescritura riesgosa.\n\n## Las cuatro capas de referencia\n\n1. **domain/**: Dataclasses puras, Value Objects (`Slug`, `MetricsPeriod`), máquina de estados y excepciones de dominio sin imports externos.\n2. **application/**: Contratos `typing.Protocol` (puertos) y casos de uso de propósito único.\n3. **infrastructure/**: Adaptadores concretos para SQLAlchemy, JWT/PBKDF2, almacenamiento local o S3.\n4. **entrypoints/http/**: Routers FastAPI, DTOs de borde y traducción uniforme de errores a RFC 9457 (`application/problem+json`).\n\n```python\nclass MediaStoragePort(Protocol):\n    def save_file(self, filename: str, content: bytes, content_type: str) -> str: ...\n    def delete_file(self, storage_key: str) -> None: ...\n```\n\n## Beneficio directo en pruebas\n\nAl depender de `Protocol` en los casos de uso, la suite unitaria corre contra repositorios en memoria en milisegundos, mientras las pruebas de integración validan HTTP real, SQLite/PostgreSQL y contratos RFC 9457.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Por qué aislar el dominio"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cuando un backend crece desde un prototipo local con SQLite hasta un servicio SaaS en AWS con PostgreSQL y S3, acoplar los modelos de negocio a Pydantic o SQLAlchemy convierte cualquier migración en una reescritura riesgosa."
+      },
+      {
+        "type": "h2",
+        "text": "Las cuatro capas de referencia"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "domain/: Dataclasses puras, Value Objects (Slug, MetricsPeriod), máquina de estados y excepciones sin imports externos.",
+          "application/: Contratos typing.Protocol (puertos) y casos de uso cohesivos.",
+          "infrastructure/: Adaptadores intercambiables para SQLAlchemy, JWT/PBKDF2 y almacenamiento local o S3.",
+          "entrypoints/http/: Routers FastAPI, DTOs de borde y respuestas de error estandarizadas RFC 9457."
+        ]
+      },
+      {
+        "type": "code",
+        "language": "python",
+        "filename": "application/ports/services.py",
+        "code": "class MediaStoragePort(Protocol):\n    def save_file(self, filename: str, content: bytes, content_type: str) -> str: ...\n    def delete_file(self, storage_key: str) -> None: ..."
+      },
+      {
+        "type": "callout",
+        "tone": "cyan",
+        "title": "Regla de oro de dependencias",
+        "text": "El módulo domain/ debe poder verificarse mediante análisis AST asegurando cero imports de fastapi, pydantic, sqlalchemy o boto3."
+      },
+      {
+        "type": "h2",
+        "text": "Beneficio directo en pruebas"
+      },
+      {
+        "type": "paragraph",
+        "text": "Al depender de Protocol en los casos de uso, la suite unitaria corre contra repositorios en memoria en milisegundos, mientras las pruebas de integración validan HTTP real, SQLite/PostgreSQL y contratos RFC 9457."
+      }
+    ],
+    "category": "Backend",
+    "tags": ["FastAPI", "Hexagonal", "Python", "AWS"],
+    "status": "published",
+    "cover_image": "",
+    "author": "Emmanuel Urbina Guerrero",
+    "reading_time_min": 5,
+    "show_toc": true,
+    "seo_title": "Arquitectura Hexagonal en FastAPI lista para AWS | Emmanuel Urbina",
+    "seo_description": "Guía práctica de Puertos y Adaptadores en Python con FastAPI, SQLAlchemy, contratos RFC 9457 y pruebas unitarias puras.",
+    "published_at": "2026-11-04T16:30:00Z",
+    "created_at": "2026-11-03T12:00:00Z",
+    "updated_at": "2026-11-04T16:30:00Z"
+  },
+  {
+    "id": "post-kotlin-compose",
+    "slug": "kotlin-compose-offline-first",
+    "title": "Kotlin y Jetpack Compose en campo: diseño de estado reactivo y apps resilientes para Android",
+    "excerpt": "Lecciones construyendo GasTour y VarroaDoseCalc: StateFlow unidireccional, validación determinista y UX clara cuando la conectividad es intermitente.",
+    "content_markdown": "## Flujo de datos unidireccional en Kotlin\n\nTanto en **GasTour** como en **VarroaDoseCalc**, el mayor riesgo de bugs en interfaz móvil aparece cuando múltiples pantallas mutan estado compartido sin una fuente única de verdad.\n\nAdoptar **Jetpack Compose** junto a `ViewModel` y `StateFlow` inmutable permite modelar cada pantalla como una función pura del estado actual.\n\n```kotlin\ndata class DoseUiState(\n    val hiveWeightKg: String = \"\",\n    val concentrationMg: Double = 0.0,\n    val isValid: Boolean = false\n)\n```\n\n## Validación determinista sin red\n\nEn **VarroaDoseCalc**, los cálculos de dosificación sanitaria se ejecutan localmente con reglas explícitas y límites seguros, evitando bloqueos en apiarios donde no existe cobertura celular.\n\n## Separación de efectos secundarios\n\n- Mantener la UI declarativa libre de llamadas Retrofit directas.\n- Encapsular almacenamiento de sesión (`TokenManager`) y red tras interfaces de repositorio.\n- Probar transformaciones de `UiState` sin emulador en pruebas unitarias JVM.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Flujo de datos unidireccional en Kotlin"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tanto en GasTour como en VarroaDoseCalc, el mayor riesgo de bugs en interfaz móvil aparece cuando múltiples pantallas mutan estado compartido sin una fuente única de verdad. Adoptar Jetpack Compose junto a ViewModel y StateFlow inmutable modela cada pantalla como una función pura del estado."
+      },
+      {
+        "type": "code",
+        "language": "kotlin",
+        "filename": "DoseUiState.kt",
+        "code": "data class DoseUiState(\n    val hiveWeightKg: String = \"\",\n    val concentrationMg: Double = 0.0,\n    val isValid: Boolean = false\n)"
+      },
+      {
+        "type": "h2",
+        "text": "Validación determinista sin red"
+      },
+      {
+        "type": "paragraph",
+        "text": "En VarroaDoseCalc, los cálculos de dosificación sanitaria se ejecutan localmente con reglas explícitas y límites seguros, evitando bloqueos en apiarios donde no existe cobertura celular."
+      },
+      {
+        "type": "callout",
+        "tone": "violet",
+        "title": "Principio de diseño móvil",
+        "text": "Cuando una herramienta se usa bajo el sol y con conectividad intermitente, la claridad tipográfica y la validación inmediata valen más que cualquier animación pesada."
+      },
+      {
+        "type": "h2",
+        "text": "Separación de efectos secundarios"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Mantener la UI declarativa libre de llamadas Retrofit directas.",
+          "Encapsular almacenamiento de sesión (TokenManager) y red tras interfaces de repositorio.",
+          "Probar transformaciones de UiState sin emulador en pruebas unitarias JVM."
+        ]
+      }
+    ],
+    "category": "Android & Kotlin",
+    "tags": ["Kotlin", "Jetpack Compose", "Android", "Offline-First"],
+    "status": "published",
+    "cover_image": "./img/logo-kotlin.svg",
+    "author": "Emmanuel Urbina Guerrero",
+    "reading_time_min": 5,
+    "show_toc": true,
+    "seo_title": "Kotlin y Jetpack Compose offline-first en campo | Emmanuel Urbina",
+    "seo_description": "Arquitectura reactiva con StateFlow, ViewModel y Jetpack Compose aplicada en GasTour y VarroaDoseCalc.",
+    "published_at": "2026-11-19T11:15:00Z",
+    "created_at": "2026-11-18T09:00:00Z",
+    "updated_at": "2026-11-19T11:15:00Z"
+  }
+]

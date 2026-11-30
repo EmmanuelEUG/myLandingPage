@@ -150,3 +150,90 @@ class S3MediaStorageAdapter:
             Bucket=self._bucket,
             Key=posix.as_posix(),
         )
+
+
+class SupabaseStorageAdapter:
+    """Supabase Storage REST media adapter using httpx (serverless-friendly)."""
+
+    def __init__(
+        self,
+        supabase_url: str,
+        service_key: str,
+        bucket: str = "cms-media",
+        client: Any = None,
+    ) -> None:
+        if not supabase_url or not supabase_url.strip():
+            raise ValidationDomainError("Supabase URL must be configured.")
+        if not service_key or not service_key.strip():
+            raise ValidationDomainError("Supabase service key must be configured.")
+        if not bucket or not bucket.strip():
+            raise ValidationDomainError("Supabase bucket name must be configured.")
+        self._base_url = supabase_url.strip().rstrip("/")
+        self._service_key = service_key.strip()
+        self._bucket = bucket.strip().strip("/")
+        self._client = client
+
+    def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
+        headers = {
+            "Authorization": f"Bearer {self._service_key}",
+            "apikey": self._service_key,
+        }
+        if extra:
+            headers.update(extra)
+        return headers
+
+    def _request_client(self) -> Any:
+        if self._client is not None:
+            return self._client
+        import httpx
+
+        return httpx.Client(timeout=20.0)
+
+    def store(self, filename: str, content: bytes, mime_type: str) -> StoredMediaResult:
+        stored_filename, storage_key, normalized_mime = _prepare_media_upload(
+            filename, content, mime_type
+        )
+        endpoint = f"{self._base_url}/storage/v1/object/{self._bucket}/{storage_key}"
+        client = self._request_client()
+        should_close = self._client is None
+        try:
+            response = client.post(
+                endpoint,
+                content=content,
+                headers=self._headers(
+                    {"Content-Type": normalized_mime, "x-upsert": "true"}
+                ),
+            )
+        finally:
+            if should_close and hasattr(client, "close"):
+                client.close()
+
+        if response.status_code >= 400:
+            raise MediaRejectedError(
+                f"Supabase storage upload failed ({response.status_code}): {response.text}"
+            )
+
+        public_url = (
+            f"{self._base_url}/storage/v1/object/public/{self._bucket}/{storage_key}"
+        )
+        return StoredMediaResult(
+            filename=stored_filename,
+            storage_key=storage_key,
+            public_url=public_url,
+        )
+
+    def delete(self, storage_key: str) -> None:
+        posix = _validate_storage_key(storage_key)
+        endpoint = f"{self._base_url}/storage/v1/object/{self._bucket}/{posix.as_posix()}"
+        client = self._request_client()
+        should_close = self._client is None
+        try:
+            response = client.delete(endpoint, headers=self._headers())
+        finally:
+            if should_close and hasattr(client, "close"):
+                client.close()
+
+        if response.status_code >= 400 and response.status_code != 404:
+            raise MediaRejectedError(
+                f"Supabase storage delete failed ({response.status_code}): {response.text}"
+            )
