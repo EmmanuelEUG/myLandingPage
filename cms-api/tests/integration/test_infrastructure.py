@@ -598,7 +598,7 @@ def test_filesystem_snapshot_exporter_writes_valid_json(tmp_path: Path) -> None:
 
 
 def test_supabase_storage_adapter_and_postgres_url_normalization() -> None:
-    from infrastructure.db.session import normalize_database_url
+    from infrastructure.db.session import build_engine_and_session, normalize_database_url
     from infrastructure.storage.media_storage import SupabaseStorageAdapter
 
     assert normalize_database_url("postgres://u:p@db.supabase.co:5432/postgres").startswith(
@@ -607,6 +607,12 @@ def test_supabase_storage_adapter_and_postgres_url_normalization() -> None:
     assert normalize_database_url("postgresql://u:p@db.supabase.co:5432/postgres").startswith(
         "postgresql+psycopg://"
     )
+    pg_engine, _ = build_engine_and_session(
+        "postgresql://u:p@aws-2-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require",
+        serverless=True,
+    )
+    assert pg_engine.dialect.name == "postgresql"
+    pg_engine.dispose()
 
     class StubHttpResponse:
         def __init__(self, status_code: int = 200, text: str = "") -> None:

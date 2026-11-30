@@ -39,6 +39,9 @@ def build_engine_and_session(
     else:
         use_null_pool = serverless or bool(os.environ.get("VERCEL"))
         kwargs: dict[str, object] = {"pool_pre_ping": True, "future": True}
+        if url.drivername == "postgresql+psycopg":
+            # Disable server-side prepared statements for PgBouncer/Supavisor transaction pooler (:6543)
+            kwargs["connect_args"] = {"prepare_threshold": None}
         if use_null_pool:
             kwargs["poolclass"] = NullPool
         engine = create_engine(normalized_url, **kwargs)
