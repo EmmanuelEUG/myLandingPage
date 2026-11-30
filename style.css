@@ -207,6 +207,12 @@ select:focus-visible {
     display: flex;
 }
 
+@media (min-width: 621px) {
+    .mobile-nav {
+        display: none !important;
+    }
+}
+
 .reveal.is-visible {
     opacity: 1;
     transform: none;

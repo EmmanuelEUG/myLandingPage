@@ -295,7 +295,8 @@ export async function hydrateLanding(client, documentObj = typeof document !== '
     if (projects.length > 0) {
         applyProjectFilter(activeFilter);
 
-        if (filterBar && typeof filterBar.addEventListener === 'function') {
+        if (filterBar && typeof filterBar.addEventListener === 'function' && filterBar.dataset?.filterBound !== 'true') {
+            if (filterBar.dataset) filterBar.dataset.filterBound = 'true';
             filterBar.addEventListener('click', event => {
                 const target = event && event.target;
                 const btn = target && typeof target.closest === 'function'
@@ -308,7 +309,8 @@ export async function hydrateLanding(client, documentObj = typeof document !== '
             });
         }
 
-        if (allProjectsToggle && typeof allProjectsToggle.addEventListener === 'function') {
+        if (allProjectsToggle && typeof allProjectsToggle.addEventListener === 'function' && allProjectsToggle.dataset?.filterBound !== 'true') {
+            if (allProjectsToggle.dataset) allProjectsToggle.dataset.filterBound = 'true';
             allProjectsToggle.addEventListener('click', event => {
                 if (event && typeof event.preventDefault === 'function') event.preventDefault();
                 const next = allProjectsToggle.getAttribute('data-filter') || 'all';

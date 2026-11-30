@@ -3,6 +3,7 @@ import type { User } from './domain/models.ts';
 import { HttpCmsGateway } from './infrastructure/httpCmsClient.ts';
 import { BrowserSessionAdapter } from './infrastructure/sessionStorage.ts';
 import { StudioShell, type StudioTab } from './presentation/components/StudioShell.tsx';
+import { LandingManagerView } from './presentation/views/LandingManagerView.tsx';
 import { LoginView } from './presentation/views/LoginView.tsx';
 import { MetricsView } from './presentation/views/MetricsView.tsx';
 import { PostsStudioView } from './presentation/views/PostsStudioView.tsx';
@@ -112,14 +113,7 @@ export function App() {
         >
           {activeTab === 'metrics' && <MetricsView gateway={gateway} />}
           {activeTab === 'posts' && <PostsStudioView gateway={gateway} />}
-          {activeTab === 'landing' && (
-            <div className="glass-card">
-              <div className="mono-label">Gestor de Landing listo</div>
-              <p className="muted" style={{ marginBottom: 0 }}>
-                Conecta aquí el gestor de secciones del portafolio (Task 12).
-              </p>
-            </div>
-          )}
+          {activeTab === 'landing' && <LandingManagerView gateway={gateway} />}
         </StudioShell>
       )}
     </>

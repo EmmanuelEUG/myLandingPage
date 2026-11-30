@@ -294,7 +294,14 @@ function renderMissingPost(slug) {
     </header>`;
 }
 
+let activeTocObserver = null;
+
 function bindTocActiveTracking(documentObj, windowObj, toc) {
+    if (activeTocObserver && typeof activeTocObserver.disconnect === 'function') {
+        activeTocObserver.disconnect();
+        activeTocObserver = null;
+    }
+
     if (!documentObj || !windowObj || typeof windowObj.IntersectionObserver !== 'function' || toc.length === 0) {
         return;
     }
@@ -322,6 +329,7 @@ function bindTocActiveTracking(documentObj, windowObj, toc) {
         },
         { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
     );
+    activeTocObserver = observer;
 
     for (const item of toc) {
         const headingEl = documentObj.getElementById(item.id);

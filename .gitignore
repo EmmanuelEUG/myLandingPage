@@ -6,6 +6,7 @@ cms/
 cms-api/.venv/
 cms-api/*.db
 cms-api/media/
+cms-api/uploads/
 __pycache__/
 *.py[cod]
 .pytest_cache/
