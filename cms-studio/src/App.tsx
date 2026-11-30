@@ -5,6 +5,7 @@ import { BrowserSessionAdapter } from './infrastructure/sessionStorage.ts';
 import { StudioShell, type StudioTab } from './presentation/components/StudioShell.tsx';
 import { LoginView } from './presentation/views/LoginView.tsx';
 import { MetricsView } from './presentation/views/MetricsView.tsx';
+import { PostsStudioView } from './presentation/views/PostsStudioView.tsx';
 
 const API_BASE =
   import.meta.env.VITE_CMS_API_BASE || 'http://localhost:8080';
@@ -110,14 +111,7 @@ export function App() {
           onLogout={handleLogout}
         >
           {activeTab === 'metrics' && <MetricsView gateway={gateway} />}
-          {activeTab === 'posts' && (
-            <div className="glass-card">
-              <div className="mono-label">Editor de Blog listo</div>
-              <p className="muted" style={{ marginBottom: 0 }}>
-                Conecta aquí el editor por bloques y subida de imágenes (Task 11).
-              </p>
-            </div>
-          )}
+          {activeTab === 'posts' && <PostsStudioView gateway={gateway} />}
           {activeTab === 'landing' && (
             <div className="glass-card">
               <div className="mono-label">Gestor de Landing listo</div>
