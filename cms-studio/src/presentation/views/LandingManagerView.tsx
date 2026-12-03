@@ -365,6 +365,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
             <div className="mono-label" style={{ marginBottom: '0.8rem' }}>
               Lenguajes ({skills.length})
             </div>
+            <div className="posts-sidebar-scroll">
             {skills.map((item, idx) => (
               <div key={item.id} className="posts-list-item">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -417,6 +418,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
                 </div>
               </div>
             ))}
+            </div>
           </div>
 
           <form className="glass-card" onSubmit={(e) => void handleSkillSubmit(e)}>
@@ -476,6 +478,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
             <div className="mono-label" style={{ marginBottom: '0.8rem' }}>
               Proyectos ({projects.length})
             </div>
+            <div className="posts-sidebar-scroll">
             {projects.map((item, idx) => (
               <div key={item.id} className="posts-list-item">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -537,6 +540,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
                 </div>
               </div>
             ))}
+            </div>
           </div>
 
           <form className="glass-card" onSubmit={(e) => void handleProjectSubmit(e)}>
@@ -662,10 +666,10 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
                 </button>
               </div>
               {projectForm.repo_links.map((repo, idx) => (
-                <div key={idx} style={{ display: 'flex', gap: '0.5rem', marginTop: '0.4rem' }}>
+                <div key={idx} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.4rem' }}>
                   <input
                     className="input"
-                    style={{ maxWidth: '160px' }}
+                    style={{ flex: '1 1 110px', maxWidth: '160px' }}
                     placeholder="Etiqueta"
                     value={repo.label}
                     onChange={(e) => {
@@ -676,6 +680,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
                   />
                   <input
                     className="input"
+                    style={{ flex: '2 1 190px' }}
                     placeholder="https://github.com/..."
                     value={repo.url}
                     onChange={(e) => {
@@ -700,7 +705,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: '1.25rem', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '1rem' }}>
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
                 <input
                   type="checkbox"
@@ -719,7 +724,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
               </label>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.6rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
               <button type="submit" className="btn btn-primary" disabled={saving}>
                 {projectForm.id ? 'Actualizar proyecto' : 'Agregar proyecto'}
               </button>
@@ -739,6 +744,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
             <div className="mono-label" style={{ marginBottom: '0.8rem' }}>
               Eventos ({events.length})
             </div>
+            <div className="posts-sidebar-scroll">
             {events.map((item, idx) => (
               <div key={item.id} className="posts-list-item">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -795,6 +801,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
                 </div>
               </div>
             ))}
+            </div>
           </div>
 
           <form className="glass-card" onSubmit={(e) => void handleEventSubmit(e)}>
@@ -895,6 +902,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
             <div className="mono-label" style={{ marginBottom: '0.8rem' }}>
               Certificaciones ({credentials.length})
             </div>
+            <div className="posts-sidebar-scroll">
             {credentials.map((item, idx) => (
               <div key={item.id} className="posts-list-item">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -952,6 +960,7 @@ export function LandingManagerView({ gateway }: LandingManagerViewProps) {
                 </div>
               </div>
             ))}
+            </div>
           </div>
 
           <form className="glass-card" onSubmit={(e) => void handleCredSubmit(e)}>

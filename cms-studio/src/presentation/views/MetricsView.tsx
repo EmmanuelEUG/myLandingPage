@@ -41,54 +41,46 @@ export function MetricsView({ gateway }: MetricsViewProps) {
 
   return (
     <div>
-      <div
-        className="glass-card"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '0.85rem',
-          marginBottom: '1.25rem',
-        }}
-      >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
-          <label className="mono-label" htmlFor="metrics-period">
-            Periodo
-          </label>
-          <select
-            id="metrics-period"
-            className="select"
-            style={{ width: 'auto', minWidth: '145px' }}
-            value={period}
-            onChange={(e) => setPeriod(e.target.value as MetricsPeriod)}
-          >
-            {PERIOD_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+      <div className="glass-card toolbar-card">
+        <div className="filter-group">
+          <div className="filter-field">
+            <label className="mono-label" htmlFor="metrics-period">
+              Periodo
+            </label>
+            <select
+              id="metrics-period"
+              className="select toolbar-select"
+              value={period}
+              onChange={(e) => setPeriod(e.target.value as MetricsPeriod)}
+            >
+              {PERIOD_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          <label className="mono-label" htmlFor="metrics-scope">
-            Alcance
-          </label>
-          <select
-            id="metrics-scope"
-            className="select"
-            style={{ width: 'auto', minWidth: '155px' }}
-            value={scope}
-            onChange={(e) => setScope(e.target.value as MetricsScope)}
-          >
-            {SCOPE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
+          <div className="filter-field">
+            <label className="mono-label" htmlFor="metrics-scope">
+              Alcance
+            </label>
+            <select
+              id="metrics-scope"
+              className="select toolbar-select"
+              value={scope}
+              onChange={(e) => setScope(e.target.value as MetricsScope)}
+            >
+              {SCOPE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.65rem' }}>
+        <div className="action-group">
           <button type="button" className="btn" onClick={() => void refresh()} disabled={loading}>
             {loading ? 'Actualizando...' : 'Recargar'}
           </button>

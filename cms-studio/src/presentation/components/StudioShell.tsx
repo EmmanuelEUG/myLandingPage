@@ -35,6 +35,7 @@ export function StudioShell({
   const healthLabel =
     apiOnline === true ? 'API online' : apiOnline === false ? 'API desconectada' : 'Verificando API';
 
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pwdOpen, setPwdOpen] = useState(false);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -84,12 +85,24 @@ export function StudioShell({
     <div className="studio-shell">
       <aside className="studio-sidebar">
         <div>
-          <div className="orbital-brand">
-            <div className="orbital-mark" aria-hidden="true" />
-            <div>
-              <div className="mono-label">GALAXY CMS</div>
-              <strong>Emmanuel Studio</strong>
+          <div className="sidebar-top-row">
+            <div className="orbital-brand">
+              <div className="orbital-mark" aria-hidden="true" />
+              <div>
+                <div className="mono-label">GALAXY CMS</div>
+                <strong>Emmanuel Studio</strong>
+              </div>
             </div>
+
+            <button
+              type="button"
+              className="btn btn-sm mobile-account-btn"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              <span className={`status-dot ${dotClass}`} aria-hidden="true" />
+              <span>{mobileMenuOpen ? 'Cerrar ×' : 'Cuenta ▾'}</span>
+            </button>
           </div>
 
           <nav className="nav-stack" aria-label="Secciones del Studio">
@@ -98,7 +111,10 @@ export function StudioShell({
                 key={tab.id}
                 type="button"
                 className={`nav-tab ${activeTab === tab.id ? 'active' : ''}`}
-                onClick={() => onSelectTab(tab.id)}
+                onClick={() => {
+                  onSelectTab(tab.id);
+                  setMobileMenuOpen(false);
+                }}
               >
                 <span>{tab.label}</span>
                 <span className="nav-tab-tag">{tab.tag}</span>
@@ -107,7 +123,7 @@ export function StudioShell({
           </nav>
         </div>
 
-        <div className="sidebar-footer">
+        <div className={`sidebar-footer ${mobileMenuOpen ? 'is-open' : ''}`}>
           <div className="status-pill" title="Estado de conexión con cms-api">
             <span className={`status-dot ${dotClass}`} />
             <span>{healthLabel}</span>

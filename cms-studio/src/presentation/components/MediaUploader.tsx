@@ -111,9 +111,12 @@ export function MediaUploader({
             borderRadius: '10px',
             border: '1px solid var(--border)',
             background: 'rgba(8, 7, 17, 0.7)',
-            display: 'inline-flex',
+            display: 'flex',
+            flexWrap: 'wrap',
             alignItems: 'center',
             gap: '0.75rem',
+            maxWidth: '100%',
+            overflow: 'hidden',
           }}
         >
           <img
@@ -124,9 +127,19 @@ export function MediaUploader({
               maxWidth: '140px',
               objectFit: 'contain',
               borderRadius: '6px',
+              flexShrink: 0,
             }}
           />
-          <span className="muted" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>
+          <span
+            className="muted"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+              wordBreak: 'break-all',
+              minWidth: 0,
+              flex: '1 1 160px',
+            }}
+          >
             {value}
           </span>
         </div>

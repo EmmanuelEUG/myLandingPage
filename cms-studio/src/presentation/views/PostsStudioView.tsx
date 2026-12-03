@@ -74,7 +74,7 @@ export function PostsStudioView({ gateway }: PostsStudioViewProps) {
         ) : posts.length === 0 ? (
           <p className="muted" style={{ fontSize: '0.86rem' }}>Sin artículos en este filtro.</p>
         ) : (
-          <div>
+          <div className="posts-sidebar-scroll">
             {posts.map((post) => (
               <button
                 key={post.id}

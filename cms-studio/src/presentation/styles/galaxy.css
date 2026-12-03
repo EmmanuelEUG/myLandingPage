@@ -544,21 +544,220 @@ body {
   overflow-x: auto;
 }
 
+.sidebar-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mobile-account-btn {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.toolbar-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.filter-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar-select {
+  width: auto;
+  min-width: 145px;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.posts-sidebar-scroll {
+  display: flex;
+  flex-direction: column;
+}
+
 @media (max-width: 980px) {
   .studio-shell {
     grid-template-columns: 1fr;
   }
 
   .studio-sidebar {
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 30;
     height: auto;
+    padding: 0.9rem 1.15rem;
     border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+
+  .studio-sidebar .orbital-brand {
+    margin-bottom: 0;
+  }
+
+  .mobile-account-btn {
+    display: inline-flex;
+  }
+
+  .nav-stack {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+    padding-bottom: 0.15rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-tab {
+    width: auto;
+    flex: 1 0 auto;
+    white-space: nowrap;
+    gap: 0.55rem;
+    padding: 0.58rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  .sidebar-footer {
+    display: none;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+  }
+
+  .sidebar-footer.is-open {
+    display: flex;
+  }
+
+  .studio-main {
+    padding: 1.25rem 1.25rem 2.75rem;
   }
 
   .charts-grid,
   .posts-workspace,
   .split-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .posts-sidebar-scroll {
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-stage {
+    padding: 1rem;
+  }
+
+  .login-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .studio-sidebar {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .studio-main {
+    padding: 1rem 0.9rem 2.25rem;
+  }
+
+  .studio-topbar {
+    margin-bottom: 1.15rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .topbar-title h1 {
+    font-size: 1.32rem;
+  }
+
+  .glass-card {
+    padding: 0.95rem;
+    border-radius: 14px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .kpi-card {
+    padding: 0.9rem;
+    border-radius: 14px;
+  }
+
+  .kpi-value {
+    font-size: 1.45rem;
+  }
+
+  .toolbar-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .filter-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+  }
+
+  .toolbar-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .action-group {
+    width: 100%;
+  }
+
+  .action-group .btn {
+    flex: 1 1 130px;
+  }
+
+  .preview-article {
+    padding: 1rem;
+  }
+
+  .modal-backdrop {
+    padding: 0.85rem;
+  }
+
+  .modal-card {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .kpi-grid,
+  .filter-group {
     grid-template-columns: 1fr;
   }
 }
